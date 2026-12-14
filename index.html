@@ -12,6 +12,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
@@ -41,6 +42,15 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 18px;font-weight:8
 .tab[aria-current=true]{background:var(--yel);border-color:var(--yel);color:#0d1b2a}
 .stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;color:#d6e6f4}
 .stats b{display:block;font-size:28px;color:#fff;line-height:1.1}
+@media(max-width:600px){
+ header.band{padding-block:18px 14px}
+ h1{font-size:30px;margin-bottom:12px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{flex:none;min-height:44px;padding:8px 16px}
+ .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;font-size:12px;line-height:1.25}
+ .stats b{font-size:20px}
+}
 </style>
 <header class="band">
  <div class="wrap">
@@ -334,8 +344,9 @@ aside h2{font-size:22px;margin:0 0 14px}
 #ehist h3{margin:18px 0 0;font-size:18px}
 .ebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;background:var(--bg)}
 @media(min-width:900px){.ebar{position:sticky;top:0;z-index:5}}
-.enav{display:flex;flex-wrap:wrap;gap:4px}
-.enav a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.enavd summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.enav{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}
+.enav a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
 .enav a.ans{background:color-mix(in srgb,var(--blue) 25%,var(--bg))}
 .enav a.ok{background:var(--okbg);border-color:var(--ok)}.enav a.part{background:color-mix(in srgb,var(--yel) 35%,var(--bg))}.enav a.bad{background:var(--badbg);border-color:var(--bad)}
 #eclock{font-weight:800;border:2px solid var(--bad);padding:6px 12px;border-radius:6px}
@@ -388,7 +399,7 @@ aside h2{font-size:22px;margin:0 0 14px}
    <div id="ehist"></div>
   </div>
   <div id="erun" hidden>
-   <div class="ebar"><div id="enav" class="enav" aria-label="Kysymykset"></div><span id="eclock"></span></div>
+   <div class="ebar"><details id="enavd" class="enavd"><summary>Kysymykset 1–40</summary><div id="enav" class="enav" aria-label="Kysymykset"></div></details><span id="eclock"></span></div>
    <div id="eres" class="eres" hidden><div id="esum"></div><div class="row"><button class="btn" id="ewrong" type="button"></button><button class="btn g" id="eagain" type="button">Uusi yritys</button></div></div>
    <div id="equiz"></div>
    <div class="row"><span></span><button class="btn y" id="esubmit" type="button">Lopeta ja tarkista</button></div>
@@ -398,7 +409,7 @@ aside h2{font-size:22px;margin:0 0 14px}
 </section>
 
 <style>
-#lesson{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+#lesson{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;height:100dvh}
 .ltop{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px)}
 .x{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:28px;line-height:1}
 .lprog{flex:1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}
@@ -710,6 +721,28 @@ document.addEventListener('dblclick',e=>{
  const r=wordAt(e.clientX,e.clientY);
  if(r){showTip(r.w,r.rect);try{getSelection().removeAllRanges()}catch(_){}}
 });
+// kosketus: kaksoisnapautus tai pitkä painallus näyttää suomennoksen
+let lpTimer=null,lpAt=null,lpFired=0,lastTap=null,lpEl=null;const CLK='.opt,.etile,.eslot,.fc,.node,.eopt';
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||e.target.closest('input,select'))return;
+ lpAt={x:e.clientX,y:e.clientY};const tgt=e.target.closest(CLK);
+ clearTimeout(lpTimer);
+ lpTimer=setTimeout(()=>{const r=wordAt(lpAt.x,lpAt.y);if(r){lpFired=Date.now();lpEl=tgt;lastDbl=lpFired;showTip(r.w,r.rect)}},480);
+},true);
+document.addEventListener('pointermove',e=>{if(lpAt&&Math.hypot(e.clientX-lpAt.x,e.clientY-lpAt.y)>10)clearTimeout(lpTimer)},true);
+document.addEventListener('pointercancel',()=>clearTimeout(lpTimer),true);
+document.addEventListener('pointerup',e=>{
+ clearTimeout(lpTimer);
+ if(e.pointerType!=='touch'||e.target.closest('input,select'))return;
+ const now=Date.now();
+ if(lastTap&&now-lastTap.t<350&&lastTap.el===e.target&&e.target.isConnected&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<25){
+  const r=wordAt(e.clientX,e.clientY);lastTap=null;
+  if(r){lastDbl=now;lpFired=now;lpEl=e.target.closest(CLK);setTimeout(()=>showTip(r.w,r.rect),0)}
+ }else lastTap={t:now,x:e.clientX,y:e.clientY,el:e.target};
+},true);
+// pitkän painalluksen jälkeen ei klikata (ei valita vaihtoehtoa vahingossa)
+document.addEventListener('click',e=>{const el=e.target.closest(CLK);if(el&&el===lpEl&&Date.now()-lpFired<700){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(Date.now()-lpFired<1000)e.preventDefault()});
 // puhelin: pitkä painallus valitsee sanan
 let selT;
 document.addEventListener('selectionchange',()=>{
@@ -722,7 +755,7 @@ document.addEventListener('selectionchange',()=>{
  },350);
 });
 const hideTip=()=>{tip.hidden=true};
-document.addEventListener('pointerdown',e=>{if(e.detail<2&&!tip.contains(e.target))hideTip()});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){if(lastTap&&Date.now()-lastTap.t<350)return}else if(e.detail>=2)return;if(!tip.contains(e.target))hideTip()});
 addEventListener('scroll',hideTip,true);addEventListener('resize',hideTip);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
 const exp=x=>(x.fi?`<i class="fi">Suomeksi: ${esc(x.fi)}</i>`:'')+esc(x.e);
@@ -820,11 +853,11 @@ function answerUI(el,x,onPick,instant){
   el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',e=>{
    if(b.disabled||e.detail>1)return;
    el.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');
-   if(instant){const t0=Date.now();setTimeout(()=>{if(lastDbl<t0)onPick(+b.dataset.i,true)},e.detail===1?320:0)}
+   if(instant){const t0=Date.now();setTimeout(()=>{if(lastDbl<t0)onPick(+b.dataset.i,true)},e.detail===1?380:0)}
    else onPick(+b.dataset.i,false);
   }));
  }else{
-  el.innerHTML='<form class="typed"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Vastaus"></form><div class="keys">'+['å','ä','ö'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')+'</div>';
+  el.innerHTML='<form class="typed"><input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Vastaus"></form><div class="keys">'+['å','ä','ö'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')+'</div>';
   const inp=el.querySelector('input');
   inp.addEventListener('input',()=>onPick(inp.value,false));
   el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();onPick(inp.value,true)});
@@ -1199,6 +1232,7 @@ let EA=null; // nykyinen yritys
 let eHist=load('sv-gramm-exam');eHist.list=eHist.list||[];
 const fmt=n=>n.toFixed(2).replace('.',',');
 function eStart(only){
+ $('enavd').open=matchMedia('(min-width:900px)').matches;
  const mode=$('emode').value;
  const idx=only||EX.map((_,i)=>i);
  EA={items:idx.map(i=>{const g=EX[i];const vi=mode==='orig'?0:mode==='var'?1:Math.random()<.5?0:1;return {n:i+1,g:i,t:g.t,x:g.v[vi]}}),ans:{},done:false,t0:Date.now(),lim:+$('etime').value*60};
