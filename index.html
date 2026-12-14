@@ -107,6 +107,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 18px;font-weight:8
 .badge{display:inline-block;margin:16px auto 0;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--line);color:var(--ink)}
 .badge.r{background:var(--okbg);color:var(--ok)}.badge.w{background:var(--badbg);color:var(--bad)}.badge:empty{display:none}
 .fi{display:block;font-style:normal;font-weight:600;margin-bottom:4px}
+.mn{display:block;margin-top:8px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--yel) 22%,transparent);font-size:14px}
 .wl{background:var(--card);border-radius:14px;padding:14px 18px}
 .wl summary{cursor:pointer;font-weight:800;min-height:32px}
 .wl ul{list-style:none;margin:10px 0 0;padding:0}
@@ -210,12 +211,28 @@ aside h2{font-size:22px;margin:0 0 14px}
 .th th{color:var(--mute);font-weight:600}
 .th b{color:var(--blue)}
 .th small{display:block;color:var(--mute);font-size:13px}
+.th .wide{grid-column:1/-1}
+.th h3{font-size:16px;margin:16px 0 6px}
+.slots{display:flex;gap:6px;min-width:max-content;padding-bottom:4px}
+.sl{display:grid;gap:2px;padding:8px 10px;border-radius:10px;font-size:13px;color:#0d1b2a;min-width:78px;text-align:center}
+.sl b{font-size:18px;color:#0d1b2a!important}
+.sl i{font-style:normal;font-weight:700;font-size:14px;border-top:1px solid #0d1b2a33;padding-top:3px}
+.sl.s{background:#bfe0f7}.sl.p{background:#fecc02}.sl.m{background:#f6b8b0}.sl.o{background:#c9ecd3}.sl.t{background:#e3d4f5}.sl.pa{background:#ffd9a8}.sl.a{background:#d5dee8}.sl.k{background:#9fd3cf}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.pair div{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.pair span{color:var(--mute);font-size:13px}
+.pair u{text-decoration-color:var(--bad);text-decoration-thickness:3px}
+.mns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.mns div{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:4px;border-left:5px solid var(--yel)}
+.mns b{font-size:17px}
+.mns span{font-size:14px}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 .tjump{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:8px}
 .tjump a{flex:none;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:15px}
 </style>
 <section class="band" id="v-saannot" hidden>
  <div class="wrap">
- <div class="tjump"><a href="#s-sub">Substantiivit</a><a href="#s-adj">Adjektiivit</a><a href="#s-pro">Pronominit</a><a href="#s-ord">Sanajärjestys</a><a href="#s-verb">Verbit</a><a href="#s-num">Numerot</a><a href="#s-kal">Kalenteri</a><a href="#s-tid">Aika</a></div>
+ <div class="tjump"><a href="#s-sub">Substantiivit</a><a href="#s-adj">Adjektiivit</a><a href="#s-pro">Pronominit</a><a href="#s-ord">Sanajärjestys</a><a href="#s-mn">Muistisäännöt</a><a href="#s-verb">Verbit</a><a href="#s-num">Numerot</a><a href="#s-kal">Kalenteri</a><a href="#s-tid">Aika</a></div>
  <div class="th">
 
  <section id="s-sub"><h2>Substantiivin taivutusluokat</h2>
@@ -261,14 +278,48 @@ aside h2{font-size:22px;margin:0 0 14px}
  <p><b>sin/sitt/sina</b> = tekijän oma (Han tvättar sin bil). Ei koskaan osana tekijää: Han och hans fru…</p>
  <p>den = en-sanasta, det = ett-sanasta.</p></section>
 
- <section id="s-ord"><h2>Sanajärjestys</h2>
- <table><tr><td>Suora</td><td>Jag läser idag.</td></tr>
- <tr><td>Käänteinen</td><td>Idag läser jag.</td></tr>
- <tr><td>Kysymys</td><td>Läser du? Vad läser du?</td></tr>
- <tr><td>Sivulause alussa</td><td>När jag kom, åt vi.</td></tr>
- <tr><td>Sivulause</td><td>…att han inte läser.</td></tr></table>
- <p>Päälauseessa verbi on aina toisena. Sivulauseessa järjestys on aina suora, ja inte, ofta ja alltid tulevat verbin eteen.</p>
- <p>Sivulauseen aloittavat esimerkiksi att, som, om, när, eftersom, även om, vars ja kysymyssanat epäsuorassa kysymyksessä.</p></section>
+ <section id="s-ord" class="wide"><h2>Sanajärjestys: SPOTPA ja KONSUKIEPRE</h2>
+ <h3>SPOTPA = päälauseen suora järjestys</h3>
+ <div class="scroll"><div class="slots">
+  <div class="sl s"><b>S</b>subjekti<i>Kalle</i></div><div class="sl p"><b>P</b>predikaatti<i>läste</i></div><div class="sl m"><b>(inte)</b>liikkuva määre<i>inte</i></div><div class="sl o"><b>O</b>objekti<i>en bok</i></div><div class="sl t"><b>T</b>tapa<i>snabbt</i></div><div class="sl pa"><b>P</b>paikka<i>hemma</i></div><div class="sl a"><b>A</b>aika<i>i går</i></div>
+ </div></div>
+ <p><b>Kalle läste inte en bok snabbt hemma i går.</b> Kysy järjestyksessä: kuka? tekee mitä? mitä? miten? missä? milloin?</p>
+ <p>Liikkuva määre (inte, ofta, alltid, aldrig, gärna, också, kanske) tulee heti predikaatin perään. Jos predikaatti on kaksiosainen, se tulee osien väliin: <b>Kalle har inte läst boken.</b></p>
+ <h3>Käänteinen järjestys: verbi on aina toisena</h3>
+ <div class="scroll"><div class="slots">
+  <div class="sl a"><b>1.</b>mikä tahansa muu<i>I går</i></div><div class="sl p"><b>2. P</b>predikaatti<i>läste</i></div><div class="sl s"><b>S</b>subjekti<i>Kalle</i></div><div class="sl m"><b>(inte)</b><i>inte</i></div><div class="sl o"><b>O, T, P…</b><i>en bok hemma</i></div>
+ </div></div>
+ <p>Jos lause alkaa ajalla, paikalla, objektilla tai sivulauseella, subjekti siirtyy verbin perään: <b>I går läste Kalle inte en bok hemma.</b> <b>När jag kom hem, åt vi.</b></p>
+ <h3>KONSUKIEPRE = sivulauseen järjestys</h3>
+ <div class="scroll"><div class="slots">
+  <div class="sl k"><b>KON</b>konjunktio<i>att</i></div><div class="sl s"><b>SU</b>subjekti<i>Kalle</i></div><div class="sl m"><b>KIE</b>kieltosana / liikkuva määre<i>inte</i></div><div class="sl p"><b>PRE</b>predikaatti<i>läste</i></div><div class="sl o"><b>…</b>loput SPOTPA:n mukaan<i>boken i går</i></div>
+ </div></div>
+ <p><b>Jag vet att Kalle inte läste boken i går.</b> Sivulauseessa järjestys on aina suora, ja inte tulee ennen verbiä. Konjunktion paikalla voi olla myös som, om, när, eftersom, även om, vars tai kysymyssana (<b>Hör ni vad jag säger?</b>).</p>
+ <div class="pair"><div><span>Päälause</span><b>Han kommer <u>inte</u>.</b></div><div><span>Sivulause</span><b>…att han <u>inte</u> kommer.</b></div></div>
+ </section>
+
+ <section id="s-mn" class="wide"><h2>Muistisäännöt</h2>
+ <div class="mns">
+  <div><b>SPOTPA</b><span>Päälause: subjekti – predikaatti – objekti – tapa – paikka – aika.</span></div>
+  <div><b>KONSUKIEPRE</b><span>Sivulause: konjunktio – subjekti – kieltosana – predikaatti.</span></div>
+  <div><b>Verbi toisena</b><span>Päälauseessa verbi on aina toisella paikalla. Jos alussa on muu kuin subjekti, subjekti tulee verbin perään.</span></div>
+  <div><b>k p s t x → -te</b><span>IIb-verbit: kun vartalo päättyy k, p, s, t tai x, imperfekti saa -te (köpte, läste). Muut II-verbit -de.</span></div>
+  <div><b>Apuverbi ei ota att</b><span>kan, ska, vill, måste, får, brukar, tänker + perusmuoto. Muut verbit ja substantiivit: att.</span></div>
+  <div><b>har + supiini</b><span>Perfekti: har studerat, har gjort, har skrivit.</span></div>
+  <div><b>en → ett → a</b><span>Adjektiivi: en-sana perusmuoto, ett-sana -t, kaikki muu -a (monikko, määräinen, omistussanan jälkeen).</span></div>
+  <div><b>den + -a + -en</b><span>Kaksoismääräisyys: den nya bilen, det nya jobbet, de nya bilarna.</span></div>
+  <div><b>Omistussana + perusmuoto</b><span>min nya hund, ditt nya jobb. Ei koskaan min hunden.</span></div>
+  <div><b>SIN = oma</b><span>Vain kun omistaja on lauseen tekijä (3. persoona). Ei koskaan tekijän osana: Anna och hennes bror.</span></div>
+  <div><b>1 -or, 2 -ar, 3 -er, 4 -n, 5 –</b><span>Substantiivin taivutusluokan numero kertoo monikon päätteen.</span></div>
+  <div><b>Ammatti ilman artikkelia</b><span>är / blir / som + ammatti: Hon är lärare. Adjektiivin kanssa artikkeli palaa: en bra lärare.</span></div>
+  <div><b>i + -s = mennyt</b><span>i somras, i vintras, i måndags. Tuleva: i sommar, på måndag. Tapa: på sommaren, på måndagarna.</span></div>
+  <div><b>om / för … sedan / i</b><span>om två år = päästä, för två år sedan = sitten, i två år = kesto.</span></div>
+  <div><b>halv = puoli seuraavaa</b><span>halv fem = 4.30. över = yli, i = vaille.</span></div>
+  <div><b>-ton ja -tio</b><span>13–19 päättyvät -ton (sjutton), kymmenet -tio (sjuttio).</span></div>
+  <div><b>i vai på</b><span>i + maa, kaupunki, huone (i Finland, i köket). på + maaseutu, työpaikka, tapahtuma (på landet, på IKEA, på teater).</span></div>
+  <div><b>många vai mycket</b><span>många + laskettava monikko (vänner), mycket + ainesana (pengar, kaffe).</span></div>
+ </div>
+ </section>
 
  <section id="s-verb"><h2>Verbiryhmät</h2>
  <div class="scroll"><table><tr><th>Ryhmä</th><th>Perus</th><th>Preesens</th><th>Imperf.</th><th>Supiini</th></tr>
@@ -758,7 +809,38 @@ const hideTip=()=>{tip.hidden=true};
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){if(lastTap&&Date.now()-lastTap.t<350)return}else if(e.detail>=2)return;if(!tip.contains(e.target))hideTip()});
 addEventListener('scroll',hideTip,true);addEventListener('resize',hideTip);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
-const exp=x=>(x.fi?`<i class="fi">Suomeksi: ${esc(x.fi)}</i>`:'')+esc(x.e);
+// SPOTPA- ja KONSUKIEPRE-tehtävät (lisätty loppuun, jotta vanhat tulokset säilyvät)
+[
+{t:'ord',q:'Mitä SPOTPA tarkoittaa?',o:['subjekti – predikaatti – objekti – tapa – paikka – aika','subjekti – paikka – objekti – tapa – predikaatti – aika','subjekti – predikaatti – aika – paikka – tapa – objekti'],c:0,e:'SPOTPA on päälauseen suoran sanajärjestyksen muistisääntö.'},
+{t:'ord',q:'Mitä KONSUKIEPRE tarkoittaa?',o:['konjunktio – subjekti – kieltosana – predikaatti','konjunktio – predikaatti – subjekti – kieltosana','konjunktio – subjekti – predikaatti – kieltosana'],c:0,e:'KONSUKIEPRE on sivulauseen sanajärjestys: inte tulee ennen verbiä.'},
+{t:'ord',q:'SPOTPA: missä järjestyksessä tulevat tapa, paikka ja aika?',o:['tapa – paikka – aika','aika – paikka – tapa','paikka – aika – tapa'],c:0,e:'T-P-A: miten? missä? milloin?'},
+{t:'ord',q:'Han cyklar ___ .',o:['snabbt till skolan varje dag','varje dag till skolan snabbt','till skolan varje dag snabbt'],c:0,e:'SPOTPA: tapa (snabbt) – paikka (till skolan) – aika (varje dag).',fi:'Hän pyöräilee nopeasti kouluun joka päivä.'},
+{t:'ord',q:'Vi åt ___ .',o:['pizza hemma i går','i går pizza hemma','hemma pizza i går'],c:0,e:'SPOTPA: objekti (pizza) – paikka (hemma) – aika (i går).',fi:'Söimme pizzaa kotona eilen.'},
+{t:'ord',q:'Kalle läste ___ .',o:['boken snabbt på bussen i morse','på bussen boken snabbt i morse','i morse snabbt boken på bussen'],c:0,e:'SPOTPA: O (boken) – T (snabbt) – P (på bussen) – A (i morse).',fi:'Kalle luki kirjan nopeasti bussissa tänä aamuna.'},
+{t:'ord',q:'Hon har ___ .',o:['inte läst boken','läst inte boken','läst boken inte'],c:0,e:'Kaksiosainen predikaatti: liikkuva määre tulee osien väliin (har inte läst).',fi:'Hän ei ole lukenut kirjaa.'},
+{t:'ord',q:'Jag dricker ___ .',o:['alltid kaffe på morgonen','kaffe alltid på morgonen','på morgonen alltid kaffe'],c:0,e:'Liikkuva määre (alltid) heti predikaatin perään, sitten objekti ja aika.',fi:'Juon aina kahvia aamulla.'},
+{t:'ord',q:'I går ___ .',o:['åt vi pizza hemma','vi åt pizza hemma','åt pizza vi hemma'],c:0,e:'Aika alussa → verbi toisena, subjekti heti perään. Loput SPOTPA:n mukaan.',fi:'Eilen söimme pizzaa kotona.'},
+{t:'ord',q:'På fredag ___ .',o:['spelar vi inte fotboll','vi spelar inte fotboll','spelar inte vi fotboll'],c:0,e:'Käänteinen: predikaatti – subjekti – liikkuva määre (inte).',fi:'Perjantaina emme pelaa jalkapalloa.'},
+{t:'ord',q:'Jag vet att ___ .',o:['han inte kommer i dag','han kommer inte i dag','inte han kommer i dag'],c:0,e:'KONSUKIEPRE: att (KON) – han (SU) – inte (KIE) – kommer (PRE).',fi:'Tiedän, että hän ei tule tänään.'},
+{t:'ord',q:'Hon säger att ___ .',o:['hon alltid dricker kaffe på morgonen','hon dricker alltid kaffe på morgonen','alltid hon dricker kaffe på morgonen'],c:0,e:'KONSUKIEPRE: liikkuva määre (alltid) ennen predikaattia sivulauseessa.',fi:'Hän sanoo, että hän juo aina kahvia aamulla.'},
+{t:'ord',q:'Vi går ut ___ .',o:['om det inte regnar','om det regnar inte','om inte det regnar'],c:0,e:'KONSUKIEPRE: om – det – inte – regnar.',fi:'Menemme ulos, jos ei sada.'},
+{t:'ord',q:'Han är glad eftersom ___ .',o:['han aldrig har varit sjuk','han har aldrig varit sjuk','aldrig han har varit sjuk'],c:0,e:'KONSUKIEPRE: sivulauseessa aldrig tulee koko predikaatin eteen (aldrig har varit).',fi:'Hän on iloinen, koska hän ei ole koskaan ollut sairas.'},
+{t:'ord',q:'Kirjoita oikeaan järjestykseen (SPOTPA): i dag / jag / tränar / på gymmet',a:['jag tränar på gymmet i dag'],e:'S (jag) – P (tränar) – paikka (på gymmet) – aika (i dag).',fi:'Treenaan salilla tänään.'},
+{t:'ord',q:'Kirjoita sivulause (KONSUKIEPRE): …att / hon / inte / kommer',a:['att hon inte kommer'],e:'Konjunktio – subjekti – kieltosana – predikaatti.',fi:'…että hän ei tule.'}
+].forEach(x=>Q.push(x));
+const MN={sub:'1 -or, 2 -ar, 3 -er, 4 -n, 5 ei päätettä. Määräinen: en-sana -n/-en, ett-sana -t/-et.',
+art:'Ammatti + är/blir/som → ei artikkelia. Ensimmäinen maininta epämääräinen, toinen määräinen. Omistussanan jälkeen perusmuoto.',
+adj:'en → perusmuoto, ett → -t, kaikki muu (monikko, määräinen, omistussanan jälkeen) → -a.',
+pro:'SIN = oma: vain kun omistaja on lauseen tekijä, ei koskaan tekijän osana.',
+ord:'SPOTPA (päälause): subjekti – predikaatti – objekti – tapa – paikka – aika. KONSUKIEPRE (sivulause): konjunktio – subjekti – kieltosana – predikaatti. Päälauseessa verbi on aina toisena.',
+tid:'i + -s = mennyt (i somras, i måndags). om = päästä, för … sedan = sitten, i = kesto. halv = puoli seuraavaa tuntia.',
+verb:'Apuverbin jälkeen ei att (kan, ska, vill, måste, får, brukar, tänker). har + supiini. IIb -te: k p s t x.',
+num:'13–19 → -ton, kymmenet → -tio. Kymmenet ensin, kaikki yhteen.',
+jarj:'den + järjestysluku + kuukausi pienellä: den fjärde maj.',
+kal:'Viikonpäivät ja kuukaudet pienellä: måndag, januari.',
+prep:'i + maa, kaupunki, huone. på + maaseutu, työpaikka, tapahtuma (på landet, på IKEA, på teater).'};
+const mnx=t=>MN[t]?`<span class="mn"><b>Muistisääntö:</b> ${esc(MN[t])}</span>`:'';
+const exp=x=>(x.fi?`<i class="fi">Suomeksi: ${esc(x.fi)}</i>`:'')+esc(x.e)+mnx(x.t);
 const norm=s=>s.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const right=x=>x.o?x.o[x.c]:x.a[0];
@@ -823,7 +905,7 @@ const TIP={sub:'Katso luokan numeroa: 1 -or, 2 -ar, 3 -er, 4 -n, 5 ei päätett�
 art:'Ei artikkelia: ammatti är/som/bli-sanan jälkeen, ainesanat, kiinteät sanonnat (spela gitarr) ja omistussanan jälkeen. Toinen maininta on määräinen.',
 adj:'en-sana perusmuoto, ett-sana -t, monikko ja määräinen -a. Omistussanan jälkeen -a. är-verbin jälkeen adjektiivi taipuu tekijän mukaan. Verbiä kuvaava sana saa -t.',
 pro:'Onko omistaja lauseen tekijä? Silloin sin/sitt/sina. Objektimuodot: mig, dig, honom, henne, oss, er, dem. Refleksiivi 3. persoonassa aina sig.',
-ord:'Päälauseessa verbi on toisena. Jos lause alkaa muulla kuin tekijällä, tekijä tulee verbin perään. Sivulauseessa järjestys on suora, ja inte/ofta tulevat verbin eteen.',
+ord:'SPOTPA: subjekti – predikaatti – objekti – tapa – paikka – aika. Verbi on päälauseessa toisena. KONSUKIEPRE: sivulauseessa konjunktio – subjekti – kieltosana – predikaatti.',
 tid:'Mennyt: i morse, i somras, i måndags, för … sedan. Tuleva: i morgon, i sommar, på måndag, om. Tapa: på morgonen. halv = puoli SEURAAVAA tuntia.',
 verb:'Apuverbin (kan, vill, ska, måste, brukar) jälkeen ei att. har + supiini. Ryhmät: I -ade, IIa -de, IIb -te (k p s t x), III -dde. IV epäsäännöllinen.',
 num:'13–19 päättyvät -ton, kymmenet -tio (paitsi 20 = tjugo). Kymmenet ensin, kaikki yhteen kirjoitettuna.',
@@ -1152,13 +1234,13 @@ const EX=[
  {ty:'sel',q:'Yhdistä oikein.',o:['igår','i förrgår','i övermorgon','i morse','i morgon','i kväll'],rows:[['eilen','igår'],['toissapäivänä','i förrgår'],['ylihuomenna','i övermorgon'],['tänä aamuna','i morse'],['huomenna','i morgon'],['tänä iltana','i kväll']],e:'i morse = tänä aamuna (mennyt), i morgon = huomenna. Älä sekoita!'},
  {ty:'sel',q:'Yhdistä oikein.',o:['i somras','i sommar','på sommaren','i måndags','på måndag','på måndagarna'],rows:[['viime kesänä','i somras'],['tänä kesänä','i sommar'],['kesäisin','på sommaren'],['viime maanantaina','i måndags'],['ensi maanantaina','på måndag'],['maanantaisin','på måndagarna']],e:'Mennyt: i + -s (i somras, i måndags). Tuleva: i sommar, på måndag. Tapa: på + määräinen (på sommaren, på måndagarna).'}]},
 {t:'ord',v:[
- {ty:'mc',q:'På morgonen ______________________ en kopp kaffe.',o:['dricker jag ofta','jag ofta dricker','jag dricker ofta'],c:0,e:'Lause alkaa sanoilla På morgonen → verbi toisena, tekijä perään (käänteinen). ofta tulee tekijän perään.',fi:'Aamulla juon usein kupin kahvia.'},
+ {ty:'mc',q:'På morgonen ______________________ en kopp kaffe.',o:['dricker jag ofta','jag ofta dricker','jag dricker ofta'],c:0,e:'Lause alkaa sanoilla På morgonen → verbi toisena, tekijä perään (käänteinen). ofta tulee heti tekijän perään, ja loput SPOTPA:n mukaan.',fi:'Aamulla juon usein kupin kahvia.'},
  {ty:'mc',q:'På kvällen ______________________ på tv.',o:['tittar vi ofta','vi ofta tittar','vi tittar ofta'],c:0,e:'Ajanilmaus alussa → käänteinen järjestys: tittar vi.',fi:'Illalla katsomme usein televisiota.'}]},
 {t:'ord',v:[
- {ty:'mc',q:'Min pappa ____________________',o:['i Sverige har bott.','har bott i Sverige.','har i Sverige bott.'],c:1,e:'Suora järjestys: tekijä + verbit yhdessä + paikka.',fi:'Isäni on asunut Ruotsissa.'},
+ {ty:'mc',q:'Min pappa ____________________',o:['i Sverige har bott.','har bott i Sverige.','har i Sverige bott.'],c:1,e:'SPOTPA: subjekti (Min pappa) + predikaatti (har bott) + paikka (i Sverige).',fi:'Isäni on asunut Ruotsissa.'},
  {ty:'mc',q:'Min syster ____________________',o:['har studerat i Stockholm.','i Stockholm har studerat.','har i Stockholm studerat.'],c:0,e:'Tekijä + har + supiini + paikka.',fi:'Siskoni on opiskellut Tukholmassa.'}]},
 {t:'ord',v:[
- {ty:'mc',q:'I Sverige _________________',o:['jobbar som bilmontör min pappa.','min pappa jobbar som bilmontör.','jobbar min pappa som bilmontör.'],c:2,e:'Paikka alussa → verbi toisena, tekijä heti perään: jobbar min pappa.',fi:'Ruotsissa isäni työskentelee automekaanikkona.'},
+ {ty:'mc',q:'I Sverige _________________',o:['jobbar som bilmontör min pappa.','min pappa jobbar som bilmontör.','jobbar min pappa som bilmontör.'],c:2,e:'Paikka alussa → verbi toisena, subjekti heti perään: jobbar min pappa. Sen jälkeen loput: som bilmontör.',fi:'Ruotsissa isäni työskentelee automekaanikkona.'},
  {ty:'mc',q:'I Stockholm _________________',o:['min syster bor med sin familj.','bor min syster med sin familj.','bor med sin familj min syster.'],c:1,e:'Paikka alussa → käänteinen: bor min syster.',fi:'Tukholmassa siskoni asuu perheensä kanssa.'}]},
 {t:'pro',v:[
  {ty:'mc',q:'Kan jag få låna _________ pennor?',o:['ditt','dina','dig','du'],c:1,e:'pennor on monikko → dina (sinun).',fi:'Saanko lainata kyniäsi?'},
@@ -1197,7 +1279,7 @@ const EX=[
  {ty:'ord',q:'Muodosta verbillä alkava kysymys.\nUTOMLANDS - DU - JOBBAT - HAR ?',w:['HAR','DU','JOBBAT','UTOMLANDS'],end:'?',e:'Kysymys: apuverbi + tekijä + supiini + loput.',fi:'Oletko tehnyt töitä ulkomailla?'},
  {ty:'ord',q:'Muodosta verbillä alkava kysymys.\nSVENSKA - HON - STUDERAT - HAR ?',w:['HAR','HON','STUDERAT','SVENSKA'],end:'?',e:'Kysymys: har + tekijä + supiini + loput.',fi:'Onko hän opiskellut ruotsia?'}]},
 {t:'ord',v:[
- {ty:'ord',q:'Muodosta lause. Käytä päälauseen suoraa sanajärjestystä.',w:['VI','STUDERAR','INTE','ENGELSKA','I SKOLAN','I DAG'],alt:[['VI','STUDERAR','INTE','ENGELSKA','I DAG','I SKOLAN']],end:'.',e:'Suora: tekijä + verbi + inte + objekti + paikka + aika.',fi:'Emme opiskele englantia koulussa tänään.'},
+ {ty:'ord',q:'Muodosta lause. Käytä päälauseen suoraa sanajärjestystä.',w:['VI','STUDERAR','INTE','ENGELSKA','I SKOLAN','I DAG'],alt:[['VI','STUDERAR','INTE','ENGELSKA','I DAG','I SKOLAN']],end:'.',e:'SPOTPA: S (vi) + P (studerar) + liikkuva määre (inte) + O (engelska) + P (i skolan) + A (i dag).',fi:'Emme opiskele englantia koulussa tänään.'},
  {ty:'ord',q:'Muodosta lause. Käytä päälauseen suoraa sanajärjestystä.',w:['HAN','DRICKER','ALLTID','KAFFE','PÅ MORGONEN'],end:'.',e:'Suora: tekijä + verbi + alltid + objekti + aika.',fi:'Hän juo aina kahvia aamulla.'}]},
 {t:'verb',v:[
  {ty:'sel',q:'Yhdistä oikein',o:['göra','gjorde','gjort','gör'],rows:[['Vad tycker du om att …?','göra'],['Vad … du igår?','gjorde'],['Har du …  dina läxor?','gjort'],['Anna, vad … du där?','gör']],e:'att + perusmuoto. igår → imperfekti gjorde. har + supiini gjort. Nyt → preesens gör.',fi:'Mitä tykkäät tehdä? Mitä teit eilen? Oletko tehnyt läksysi? Anna, mitä teet siellä?'},
@@ -1209,7 +1291,7 @@ const EX=[
  {ty:'drag',q:'Täydennä virke',text:'På lördagarna {{spelar}} {{vi}} golf.',bank:[],e:'Ajanilmaus alussa → verbi toisena: spelar vi.',fi:'Lauantaisin pelaamme golfia.'},
  {ty:'drag',q:'Täydennä virke',text:'I kväll {{ska}} {{jag}} läsa.',bank:[],e:'Ajanilmaus alussa → ska jag.',fi:'Tänä iltana luen.'}]},
 {t:'ord',v:[
- {ty:'drag',q:'Täydennä',text:'Hör ni {{vad}} {{jag}} {{säger}}?',bank:[],e:'Epäsuora kysymys on sivulause → suora järjestys: vad jag säger.',fi:'Kuuletteko, mitä sanon?'},
+ {ty:'drag',q:'Täydennä',text:'Hör ni {{vad}} {{jag}} {{säger}}?',bank:[],e:'Epäsuora kysymys on sivulause → KONSUKIEPRE: kysymyssana (vad) + subjekti (jag) + predikaatti (säger).',fi:'Kuuletteko, mitä sanon?'},
  {ty:'drag',q:'Täydennä',text:'Vet du {{var}} {{hon}} {{bor}}?',bank:[],e:'Sivulause → suora järjestys: var hon bor.',fi:'Tiedätkö, missä hän asuu?'}]},
 {t:'prep',v:[
  {ty:'mc',q:'Valitse oikea prepositio.\nJag studerar …. tradenom/speldesigner/ingenjör.',o:['om','till','tills','över','på'],c:1,e:'studera till + ammatti = opiskella joksikin.',fi:'Opiskelen tradenomiksi / pelisuunnittelijaksi / insinööriksi.'},
@@ -1300,7 +1382,7 @@ function eRender(){
  $('equiz').innerHTML=EA.items.map((it,k)=>{
   const sc=EA.done?score(it,k):null;
   const st=EA.done?'Valmis':answered(it,k)?'Vastattu':'Ei vielä vastattu';
-  return `<div class="tq" id="tq${k}"><div class="tinfo"><b>KYSYMYS ${k+1}</b><span>${st}</span><span>${EA.done?'Pisteet '+fmt(sc):''}</span><span>kokonaispisteistä 1,00</span><span class="ttop">${esc(TL[it.t]||'')}</span></div><div class="tbody">${body(it,k)}${EA.done?`<div class="efb">${it.x.fi?`<i class="fi">Suomeksi: ${esc(it.x.fi)}</i>`:''}${esc(it.x.e)}</div>`:''}</div></div>`;
+  return `<div class="tq" id="tq${k}"><div class="tinfo"><b>KYSYMYS ${k+1}</b><span>${st}</span><span>${EA.done?'Pisteet '+fmt(sc):''}</span><span>kokonaispisteistä 1,00</span><span class="ttop">${esc(TL[it.t]||'')}</span></div><div class="tbody">${body(it,k)}${EA.done?`<div class="efb">${it.x.fi?`<i class="fi">Suomeksi: ${esc(it.x.fi)}</i>`:''}${esc(it.x.e)}${mnx(it.t)}</div>`:''}</div></div>`;
  }).join('');
  eNav();
 }
