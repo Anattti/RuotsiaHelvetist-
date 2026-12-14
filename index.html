@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruotsin kielioppiharjoitus</title>
+<meta name="claude:search" content="Ruotsin kieliopin harjoitussivu suomenkielisille opiskelijoille. Sanaa kaksoisklikkaamalla saa suomennoksen. Sivulla on Duolingo-tyyliset oppitunnit polkuna sydämineen ja XP-pisteineen, käännettävät kysymyskortit, vapaa harjoitus, kurssitentin muotoinen 40 kysymyksen tenttisimulaatio pisteytyksineen ja sääntötaulukot. Aiheina substantiivit, artikkelit, adjektiivit, pronominit, sanajärjestys, verbit, numerot, järjestysluvut, viikonpäivät, kuukaudet ja ajanilmaukset, ja jokaisesta vastauksesta näytetään selitys. Sininen ja keltainen kielenoppimissovellus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a2b);--ink:light-dark(#0d1b2a,#eef3f8);--mute:light-dark(#4a5a6c,#a9b8c8);--blue:light-dark(#005b99,#3d9be0);--band:light-dark(#005b99,#0d2f4f);--yel:#fecc02;--card:light-dark(#f2f6fa,#112a42);--line:light-dark(#d5dee8,#244361);--ok:light-dark(#1d7a3a,#5fd58a);--bad:light-dark(#b3261e,#ff8a80);--okbg:light-dark(#dff3e5,#123b25);--badbg:light-dark(#fbe1df,#46201e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.fc:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{min-height:52px;padding:10px 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:800}
+.btn.y{background:var(--yel);color:#0d1b2a}
+.btn.g{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.chip[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#0d1b2a}
+[hidden]{display:none!important}
+#tip{position:fixed;z-index:50;max-width:min(300px,calc(100vw - 16px));background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.35;box-shadow:0 6px 20px #0004;pointer-events:none}
+#tip b{display:block;color:var(--yel);font-size:16px}
+#tip span{opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 18px;font-weight:800}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800}
+.tab[aria-current=true]{background:var(--yel);border-color:var(--yel);color:#0d1b2a}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;color:#d6e6f4}
+.stats b{display:block;font-size:28px;color:#fff;line-height:1.1}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>Ruotsin kielioppi</h1>
+  <nav class="tabs" aria-label="Tila">
+   <button class="tab" type="button" data-v="oppitunnit">Oppitunnit</button>
+   <button class="tab" type="button" data-v="kortit">Kortit</button>
+   <button class="tab" type="button" data-v="harjoitus">Vapaa harjoitus</button>
+   <button class="tab" type="button" data-v="tentti">Tentti</button>
+   <button class="tab" type="button" data-v="saannot">Säännöt</button>
+  </nav>
+  <div class="stats">
+   <div><b id="xp">0</b>XP yhteensä</div>
+   <div><b id="streak">0</b>päivän putki</div>
+   <div><b id="today">0</b>XP tänään</div>
+   <div><b id="known">0</b>korttia osattu</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.unit{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:2px solid var(--line)}
+@media(min-width:760px){.unit{grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:center}}
+.unit h2{font-size:22px;margin:0;line-height:1.2}
+.unit p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.nodes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.node{width:68px;height:68px;border-radius:50%;border:0;font-weight:800;font-size:22px;background:var(--blue);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--blue) 60%,#000)}
+.node.done{background:var(--yel);color:#0d1b2a;box-shadow:0 6px 0 #b89300}
+.node.lock{background:var(--line);color:var(--mute);box-shadow:0 6px 0 color-mix(in srgb,var(--line) 70%,#000);cursor:default}
+.node.rev{border-radius:18px;width:auto;padding:0 18px;font-size:16px}
+.node:active:not(.lock){transform:translateY(4px);box-shadow:0 2px 0 #0004}
+.pathnote{color:var(--mute);margin:0 0 6px}
+</style>
+<section class="band" id="v-oppitunnit">
+ <div class="wrap">
+  <p class="pathnote">Suorita oppitunnit järjestyksessä. Jokaisessa on 5 sydäntä, ja väärin menneet kysymykset tulevat uudelleen tunnin lopussa.</p>
+  <div id="path"></div>
+ </div>
+</section>
+
+<style>
+.deck{display:grid;gap:18px;max-width:720px;margin:0 auto}
+.fc{position:relative;min-height:300px;border-radius:20px;background:var(--card);border:2px solid var(--line);padding:clamp(22px,4vw,36px);padding-top:52px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;text-align:center}
+.fc .lab{position:absolute;top:16px;left:20px;color:var(--blue);font-weight:800;font-size:14px}
+.fc .cnt{position:absolute;top:16px;right:20px;color:var(--mute);font-size:14px}
+.fc .front{font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.3}
+.fc .opts{margin-top:14px;color:var(--mute);font-size:16px}
+.fc .back{display:none;margin-top:20px;padding-top:20px;border-top:2px dashed var(--line)}
+.fc.flip .back{display:block}
+.fc .answ{font-size:clamp(24px,3.4vw,32px);font-weight:800;color:var(--ok)}
+.fc .why{margin-top:8px;color:var(--ink);font-size:16px}
+.fc .tap{margin-top:18px;color:var(--mute);font-size:14px}
+.fc.flip .tap{display:none}
+.badge{display:inline-block;margin:16px auto 0;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--line);color:var(--ink)}
+.badge.r{background:var(--okbg);color:var(--ok)}.badge.w{background:var(--badbg);color:var(--bad)}.badge:empty{display:none}
+.fi{display:block;font-style:normal;font-weight:600;margin-bottom:4px}
+.wl{background:var(--card);border-radius:14px;padding:14px 18px}
+.wl summary{cursor:pointer;font-weight:800;min-height:32px}
+.wl ul{list-style:none;margin:10px 0 0;padding:0}
+.wl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.wl li b{color:var(--ok)}
+.cbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cbtns .btn.no{background:var(--bad)}.cbtns .btn.yes{background:var(--ok)}
+.cmeta{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}
+.linkb{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 4px}
+</style>
+<section class="band" id="v-kortit" hidden>
+ <div class="deck">
+  <div class="chips" id="cstat" aria-label="Näytä kortit"></div>
+  <div class="chips" id="cchips" aria-label="Aihe"></div>
+  <div class="fc" id="fc" tabindex="0" role="button" aria-label="Käännä kortti">
+   <span class="lab" id="clab"></span><span class="cnt" id="ccnt"></span>
+   <div class="front" id="cfront"></div>
+   <div class="opts" id="copts"></div>
+   <div class="hbox" id="chb" hidden></div>
+   <div class="back"><div class="answ" id="cans"></div><div class="why" id="cwhy"></div></div>
+   <span class="badge" id="cbadge"></span>
+   <div class="tap">Napauta korttia tai paina välilyöntiä nähdäksesi vastauksen</div>
+  </div>
+  <button class="hbtn" id="chintb" type="button">Vihje</button>
+  <div class="cbtns" id="cbtns" hidden>
+   <button class="btn no" type="button" id="cno">En osannut (1)</button>
+   <button class="btn yes" type="button" id="cyes">Osasin (2)</button>
+  </div>
+  <div class="cmeta"><span id="cinfo"></span><button class="linkb" type="button" id="creset">Nollaa kortit</button></div>
+  <details class="wl"><summary>Väärin menneet kortit (<span id="clistn">0</span>)</summary><ul id="clist"></ul></details>
+ </div>
+</section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media(min-width:900px){.qgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.card{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.topic{color:var(--blue);font-weight:800;font-size:15px;margin:0 0 6px}
+.q{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3;margin:0 0 20px}
+.opts2{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.typed{display:flex;flex-wrap:wrap;gap:10px}
+.typed input{flex:1 1 220px;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+.typed input.ok{border-color:var(--ok)}.typed input.bad{border-color:var(--bad)}
+.keys{display:flex;gap:8px;margin-top:10px}
+.keys button{min-width:48px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800}
+.hbox{margin-top:14px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--yel) 22%,var(--bg));font-size:15px;display:grid;gap:6px;text-align:left}
+.hbox .pat{font-size:22px;font-weight:800;letter-spacing:.06em;overflow-wrap:anywhere}
+.opt.gone{opacity:.35;text-decoration:line-through}
+.hbtn{min-height:52px;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800}
+.hbtn:disabled{opacity:.4;cursor:default}
+.fb{margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--bg);border-left:6px solid var(--line);display:none}
+.fb.show{display:block}.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fb strong{display:block;margin-bottom:4px}.fb.ok strong{color:var(--ok)}.fb.bad strong{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:20px}
+.hint{color:var(--mute);font-size:14px}
+aside h2{font-size:22px;margin:0 0 14px}
+.bar{margin-bottom:14px}
+.bar div:first-child{display:flex;justify-content:space-between;font-size:15px;gap:8px}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.fill{height:100%;background:var(--blue);border-radius:5px;transition:width .3s}
+</style>
+<section class="band" id="v-harjoitus" hidden>
+ <div class="wrap">
+  <div class="chips" id="pchips" style="margin-bottom:12px"></div>
+  <div class="chips" id="pmode" style="margin-bottom:20px" aria-label="Vastaustapa"></div>
+  <div class="qgrid">
+   <div class="card" aria-live="polite">
+    <p class="topic" id="ptopic"></p>
+    <p class="q" id="pq"></p>
+    <div id="pans"></div>
+    <div class="hbox" id="phb" hidden></div>
+    <div class="fb" id="pfb"></div>
+    <div class="row">
+     <span class="hint" id="phint"></span>
+     <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="hbtn" id="phintb" type="button">Vihje</button><button class="btn y" id="pnext" type="button">Ohita</button></span>
+    </div>
+   </div>
+   <aside>
+    <h2>Oikein aiheittain</h2>
+    <div id="bars"></div>
+    <button class="linkb" id="preset" type="button">Nollaa tulokset</button>
+   </aside>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.th{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.th section{background:var(--card);border-radius:16px;padding:20px 22px}
+.th h2{font-size:20px;margin:0 0 10px;line-height:1.2}
+.th p{margin:8px 0;font-size:15px}
+.th table{width:100%;border-collapse:collapse;font-size:15px}
+.th td,.th th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.th th{color:var(--mute);font-weight:600}
+.th b{color:var(--blue)}
+.th small{display:block;color:var(--mute);font-size:13px}
+.tjump{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:8px}
+.tjump a{flex:none;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:15px}
+</style>
+<section class="band" id="v-saannot" hidden>
+ <div class="wrap">
+ <div class="tjump"><a href="#s-sub">Substantiivit</a><a href="#s-adj">Adjektiivit</a><a href="#s-pro">Pronominit</a><a href="#s-ord">Sanajärjestys</a><a href="#s-verb">Verbit</a><a href="#s-num">Numerot</a><a href="#s-kal">Kalenteri</a><a href="#s-tid">Aika</a></div>
+ <div class="th">
+
+ <section id="s-sub"><h2>Substantiivin taivutusluokat</h2>
+ <div class="scroll"><table><tr><th>Lk</th><th>Yksikkö</th><th>Määr.</th><th>Monikko</th><th>Mon. määr.</th></tr>
+ <tr><td>1</td><td>en flicka</td><td>flickan</td><td>flick<b>or</b></td><td>flickorna</td></tr>
+ <tr><td>2</td><td>en bil</td><td>bilen</td><td>bil<b>ar</b></td><td>bilarna</td></tr>
+ <tr><td>3</td><td>en kurs</td><td>kursen</td><td>kurs<b>er</b></td><td>kurserna</td></tr>
+ <tr><td>4</td><td>ett ämne</td><td>ämnet</td><td>ämne<b>n</b></td><td>ämnena</td></tr>
+ <tr><td>5</td><td>ett år</td><td>året</td><td>år</td><td>åren</td></tr>
+ <tr><td>5</td><td>en lärare</td><td>läraren</td><td>lärare</td><td>lärarna</td></tr></table></div>
+ <p>Noin 75 % sanoista on en-sanoja. Ihmiset ovat en-sanoja. -ning, -het ja -tion ovat aina en. Yhdyssanassa suvun ratkaisee viimeinen osa.</p>
+ <p>Epäsäännöllisiä: man → män, bok → böcker, bror → bröder, son → söner, dotter → döttrar, stad → städer, hand → händer, fot → fötter.</p></section>
+
+ <section><h2>Milloin ei artikkelia</h2>
+ <table><tr><td>Ammatti, kansallisuus + är/blir/som</td><td>Hon är lärare.</td></tr>
+ <tr><td>Ainesanat, abstraktit</td><td>Jag dricker kaffe.</td></tr>
+ <tr><td>Kiinteät sanonnat</td><td>spela gitarr, åka tåg</td></tr>
+ <tr><td>Omistussanan jälkeen</td><td>mitt hus (ei huset)</td></tr></table>
+ <p>Artikkeli palaa adjektiivin kanssa: Hon är <b>en bra</b> lärare. Ensimmäinen maininta on epämääräinen (ett hus), toinen määräinen (huset).</p></section>
+
+ <section id="s-adj"><h2>Adjektiivin muodot</h2>
+ <table><tr><th>Milloin</th><th>Muoto</th><th>Esimerkki</th></tr>
+ <tr><td>en-sana</td><td>perus</td><td>en stor bil</td></tr>
+ <tr><td>ett-sana</td><td><b>-t</b></td><td>ett stort hus</td></tr>
+ <tr><td>monikko</td><td><b>-a</b></td><td>stora hus</td></tr>
+ <tr><td>määräinen</td><td><b>-a</b></td><td>den stora bilen</td></tr>
+ <tr><td>omistussanan jälkeen</td><td><b>-a</b></td><td>min stora bil</td></tr></table>
+ <p>Kaksoismääräisyys: <b>den/det/de</b> + a-muoto + määräinen substantiivi.</p>
+ <p>Erikoiset: ny → nytt, god → gott, gammal → gamla, vacker → vackra, öppen → öppet → öppna. liten – litet – lilla – små. bra, kul, gratis, äkta, extra, fel eivät taivu.</p>
+ <p>är-verbin jälkeen adjektiivi taipuu tekijän mukaan: Huset är stort. Adverbi saa -t: Han kör snabbt.</p></section>
+
+ <section id="s-pro"><h2>Pronominit</h2>
+ <div class="scroll"><table><tr><th>Tekijä</th><th>Objekti</th><th>Refleksiivi</th><th>Omistus</th></tr>
+ <tr><td>jag <small>minä</small></td><td>mig <small>minut</small></td><td>mig <small>itseni</small></td><td>min, mitt, mina <small>minun</small></td></tr>
+ <tr><td>du <small>sinä</small></td><td>dig <small>sinut</small></td><td>dig <small>itsesi</small></td><td>din, ditt, dina <small>sinun</small></td></tr>
+ <tr><td>han <small>hän (mies)</small></td><td>honom <small>hänet</small></td><td>sig <small>itsensä</small></td><td>hans / sin <small>hänen / oma</small></td></tr>
+ <tr><td>hon <small>hän (nainen)</small></td><td>henne <small>hänet</small></td><td>sig <small>itsensä</small></td><td>hennes / sin <small>hänen / oma</small></td></tr>
+ <tr><td>hen <small>hän (neutr.)</small></td><td>hen <small>hänet</small></td><td>sig <small>itsensä</small></td><td>hens / sin <small>hänen / oma</small></td></tr>
+ <tr><td>den, det <small>se</small></td><td>den, det <small>sen</small></td><td>sig <small>itsensä</small></td><td>dess / sin <small>sen</small></td></tr>
+ <tr><td>vi <small>me</small></td><td>oss <small>meidät</small></td><td>oss <small>itsemme</small></td><td>vår, vårt, våra <small>meidän</small></td></tr>
+ <tr><td>ni <small>te</small></td><td>er <small>teidät</small></td><td>er <small>itsenne</small></td><td>er, ert, era <small>teidän</small></td></tr>
+ <tr><td>de <small>he, ne</small></td><td>dem <small>heidät</small></td><td>sig <small>itsensä</small></td><td>deras / sin <small>heidän / oma</small></td></tr></table></div>
+ <p><b>sin/sitt/sina</b> = tekijän oma (Han tvättar sin bil). Ei koskaan osana tekijää: Han och hans fru…</p>
+ <p>den = en-sanasta, det = ett-sanasta.</p></section>
+
+ <section id="s-ord"><h2>Sanajärjestys</h2>
+ <table><tr><td>Suora</td><td>Jag läser idag.</td></tr>
+ <tr><td>Käänteinen</td><td>Idag läser jag.</td></tr>
+ <tr><td>Kysymys</td><td>Läser du? Vad läser du?</td></tr>
+ <tr><td>Sivulause alussa</td><td>När jag kom, åt vi.</td></tr>
+ <tr><td>Sivulause</td><td>…att han inte läser.</td></tr></table>
+ <p>Päälauseessa verbi on aina toisena. Sivulauseessa järjestys on aina suora, ja inte, ofta ja alltid tulevat verbin eteen.</p>
+ <p>Sivulauseen aloittavat esimerkiksi att, som, om, när, eftersom, även om, vars ja kysymyssanat epäsuorassa kysymyksessä.</p></section>
+
+ <section id="s-verb"><h2>Verbiryhmät</h2>
+ <div class="scroll"><table><tr><th>Ryhmä</th><th>Perus</th><th>Preesens</th><th>Imperf.</th><th>Supiini</th></tr>
+ <tr><td>I</td><td>prata</td><td>pratar</td><td>pratade</td><td>pratat</td></tr>
+ <tr><td>IIa</td><td>ringa</td><td>ringer</td><td>ringde</td><td>ringt</td></tr>
+ <tr><td>IIb</td><td>köpa</td><td>köper</td><td>köpte</td><td>köpt</td></tr>
+ <tr><td>III</td><td>bo</td><td>bor</td><td>bodde</td><td>bott</td></tr>
+ <tr><td>IV</td><td>skriva</td><td>skriver</td><td>skrev</td><td>skrivit</td></tr></table></div>
+ <p>IIb, kun vartalo päättyy k, p, s, t tai x. IV-ryhmä (epäsäännölliset) opetellaan ulkoa: gå gick gått, se såg sett, göra gjorde gjort, ta tog tagit, vara var varit, ha hade haft.</p>
+ <p>Ei att apuverbin jälkeen: kan, ska, vill, måste, får, brukar, tänker. Att muulloin: gillar att, bra på att, kommer att.</p>
+ <p>Futuuri: ska (suunnitelma), kommer att (ennuste), tänker (aikomus), preesens + ajanilmaus.</p></section>
+
+ <section id="s-num"><h2>Numerot ja järjestysluvut</h2>
+ <div class="scroll"><table><tr><th></th><th>Perus</th><th>Järjestys</th></tr>
+ <tr><td>1</td><td>en / ett</td><td>första (1:a)</td></tr><tr><td>2</td><td>två</td><td>andra (2:a)</td></tr>
+ <tr><td>3</td><td>tre</td><td>tredje (3:e)</td></tr><tr><td>4</td><td>fyra</td><td>fjärde</td></tr>
+ <tr><td>5</td><td>fem</td><td>femte</td></tr><tr><td>6</td><td>sex</td><td>sjätte</td></tr>
+ <tr><td>7</td><td>sju</td><td>sjunde</td></tr><tr><td>8</td><td>åtta</td><td>åttonde</td></tr>
+ <tr><td>9</td><td>nio</td><td>nionde</td></tr><tr><td>10</td><td>tio</td><td>tionde</td></tr>
+ <tr><td>11</td><td>elva</td><td>elfte</td></tr><tr><td>12</td><td>tolv</td><td>tolfte</td></tr>
+ <tr><td>13</td><td>tretton</td><td>trettonde</td></tr><tr><td>14</td><td>fjorton</td><td>fjortonde</td></tr>
+ <tr><td>15</td><td>femton</td><td>femtonde</td></tr><tr><td>16</td><td>sexton</td><td>sextonde</td></tr>
+ <tr><td>17</td><td>sjutton</td><td>sjuttonde</td></tr><tr><td>18</td><td>arton</td><td>artonde</td></tr>
+ <tr><td>19</td><td>nitton</td><td>nittonde</td></tr><tr><td>20</td><td>tjugo</td><td>tjugonde</td></tr>
+ <tr><td>21</td><td>tjugoett</td><td>tjugoförsta</td></tr><tr><td>30</td><td>trettio</td><td>trettionde</td></tr>
+ <tr><td>40</td><td>fyrtio</td><td></td></tr><tr><td>50</td><td>femtio</td><td></td></tr>
+ <tr><td>60</td><td>sextio</td><td></td></tr><tr><td>70</td><td>sjuttio</td><td></td></tr>
+ <tr><td>80</td><td>åttio</td><td></td></tr><tr><td>90</td><td>nittio</td><td></td></tr>
+ <tr><td>100</td><td>(ett) hundra</td><td>hundrade</td></tr><tr><td>1000</td><td>(ett) tusen</td><td></td></tr></table></div>
+ <p>Luku kirjoitetaan yhteen: 47 = fyrtiosju. Järjestysluku ei taivu: den första dagen.</p></section>
+
+ <section id="s-kal"><h2>Viikonpäivät, kuukaudet ja vuodenajat</h2>
+ <div class="scroll"><table>
+ <tr><td>måndag</td><td>maanantai</td><td>januari</td><td>tammikuu</td></tr>
+ <tr><td>tisdag</td><td>tiistai</td><td>februari</td><td>helmikuu</td></tr>
+ <tr><td>onsdag</td><td>keskiviikko</td><td>mars</td><td>maaliskuu</td></tr>
+ <tr><td>torsdag</td><td>torstai</td><td>april</td><td>huhtikuu</td></tr>
+ <tr><td>fredag</td><td>perjantai</td><td>maj</td><td>toukokuu</td></tr>
+ <tr><td>lördag</td><td>lauantai</td><td>juni</td><td>kesäkuu</td></tr>
+ <tr><td>söndag</td><td>sunnuntai</td><td>juli</td><td>heinäkuu</td></tr>
+ <tr><td></td><td></td><td>augusti</td><td>elokuu</td></tr>
+ <tr><td>vår</td><td>kevät</td><td>september</td><td>syyskuu</td></tr>
+ <tr><td>sommar</td><td>kesä</td><td>oktober</td><td>lokakuu</td></tr>
+ <tr><td>höst</td><td>syksy</td><td>november</td><td>marraskuu</td></tr>
+ <tr><td>vinter</td><td>talvi</td><td>december</td><td>joulukuu</td></tr></table></div>
+ <p>Kaikki kirjoitetaan pienellä. Päivämäärä: den fjärde maj tai den fjärde i femte. Vuorokausi: morgon, förmiddag, eftermiddag, kväll, natt.</p></section>
+
+ <section id="s-tid"><h2>Ajanilmaukset</h2>
+ <div class="scroll"><table><tr><th></th><th>Tapa</th><th>Tuleva</th><th>Mennyt</th></tr>
+ <tr><td>aamu</td><td>på morgonen</td><td>i morgon bitti</td><td>i morse</td></tr>
+ <tr><td>ilta</td><td>på kvällen</td><td>i kväll</td><td>i går kväll</td></tr>
+ <tr><td>maanantai</td><td>på måndagarna</td><td>på måndag</td><td>i måndags</td></tr>
+ <tr><td>kesä</td><td>på sommaren</td><td>i sommar</td><td>i somras</td></tr>
+ <tr><td>talvi</td><td>på vintern</td><td>i vinter</td><td>i vintras</td></tr>
+ <tr><td>vuosi</td><td>varje år</td><td>nästa år</td><td>i fjol, förra året</td></tr>
+ <tr><td>viikko</td><td>varje vecka</td><td>nästa vecka</td><td>förra veckan</td></tr></table></div>
+ <p>i förrgår, i går, i dag, i morgon, i övermorgon. om två år = kahden vuoden päästä, för två år sedan = kaksi vuotta sitten, i två år = kaksi vuotta (kesto). Kuukausi: i januari (sekä mennyt että tuleva).</p>
+ <p>Kello: kvart över tre 3.15, halv fyra 3.30 (puoli SEURAAVAA), kvart i fyra 3.45, tjugo i fyra 3.40, fem över halv fyra 3.35.</p></section>
+
+ </div>
+ </div>
+</section>
+
+<style>
+.estart{max-width:760px}
+.estart h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 10px}
+.estart p{color:var(--mute)}
+.eset{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:18px 0}
+.eset label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.eset select,.tq select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+#ehist ul{list-style:none;padding:0;margin:8px 0 0}
+#ehist li{display:flex;gap:16px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+#ehist h3{margin:18px 0 0;font-size:18px}
+.ebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;background:var(--bg)}
+@media(min-width:900px){.ebar{position:sticky;top:0;z-index:5}}
+.enav{display:flex;flex-wrap:wrap;gap:4px}
+.enav a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.enav a.ans{background:color-mix(in srgb,var(--blue) 25%,var(--bg))}
+.enav a.ok{background:var(--okbg);border-color:var(--ok)}.enav a.part{background:color-mix(in srgb,var(--yel) 35%,var(--bg))}.enav a.bad{background:var(--badbg);border-color:var(--bad)}
+#eclock{font-weight:800;border:2px solid var(--bad);padding:6px 12px;border-radius:6px}
+#eclock:empty{display:none}
+.tq{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:22px 0}
+@media(min-width:700px){.tq{grid-template-columns:120px minmax(0,1fr)}}
+.tinfo{border:1px solid var(--line);background:var(--card);padding:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;align-content:start;border-radius:4px}
+@media(min-width:700px){.tinfo{flex-direction:column;flex-wrap:nowrap}}
+.tinfo b{font-size:16px;letter-spacing:.02em}
+.ttop{color:var(--blue);font-weight:600}
+.tbody{background:light-dark(#dcedf5,#12324a);border-radius:10px;padding:16px 20px;font-size:16px}
+.tbody p{margin:0 0 10px}
+.esub{font-size:15px}
+.erows{display:grid;gap:8px}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+@media(max-width:600px){.erow{grid-template-columns:minmax(0,1fr)}}
+.erow select{min-width:140px}
+.tq select.ok{border:2px solid var(--ok);background:var(--okbg)}.tq select.bad{border:2px solid var(--bad);background:var(--badbg)}
+.cor{font-style:normal;color:var(--ok);font-weight:800;font-size:15px;margin:0 6px}
+.ecloze{line-height:2.6}
+.emc{display:grid;gap:6px}
+.eopt{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;min-height:44px;cursor:pointer}
+.eopt input{width:20px;height:20px;flex:none}
+.eopt.ok{background:var(--okbg);outline:2px solid var(--ok)}.eopt.bad{background:var(--badbg);outline:2px solid var(--bad)}
+.edrag{line-height:2.8}
+.eslot{min-width:90px;min-height:40px;padding:4px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;vertical-align:middle;border-radius:2px}
+.eslot.empty{border-style:dashed}
+.eslot.act{outline:3px solid var(--yel)}
+.eslot.ok{border:2px solid var(--ok);background:var(--okbg)}.eslot.bad{border:2px solid var(--bad);background:var(--badbg)}
+.ebank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.etile{min-height:44px;padding:6px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;border-radius:2px}
+.efb{margin-top:12px;padding:12px 14px;background:var(--bg);border-radius:8px;font-size:15px}
+.eres{background:var(--card);border-radius:16px;padding:20px 22px;margin:10px 0 20px}
+.ebig{font-size:clamp(26px,4vw,36px);font-weight:800}
+.ebig b{color:var(--blue)}
+.ebars{margin-top:14px;max-width:560px}
+.econf{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 10px 30px #0005;display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:min(520px,calc(100vw - 24px))}
+.econf p{flex:1 1 100%;margin:0;font-weight:600}
+</style>
+<section class="band" id="v-tentti" hidden>
+ <div class="wrap">
+  <div id="estart" class="estart">
+   <h2>Tentti</h2>
+   <p>40 kysymystä samassa muodossa ja järjestyksessä kuin kurssin tentissä. Valikko- ja raahaustehtävistä saa osapisteitä. Väärästä monivalinnasta tulee miinusta (3 vaihtoehtoa −0,5, 5 vaihtoehtoa −0,25), ja useamman vastauksen tehtävissä jokainen väärä valinta vähentää 0,2. Vastaamatta jättäminen antaa 0 pistettä.</p>
+   <div class="eset">
+    <label for="emode">Kysymykset<select id="emode"><option value="orig">Alkuperäiset</option><option value="var">Muunnelmat</option><option value="mix" selected>Sekoitettu</option></select></label>
+    <label for="etime">Aikaraja<select id="etime"><option value="0">Ei aikarajaa</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+    <button class="btn y" id="ebegin" type="button">Aloita tentti</button>
+   </div>
+   <div id="ehist"></div>
+  </div>
+  <div id="erun" hidden>
+   <div class="ebar"><div id="enav" class="enav" aria-label="Kysymykset"></div><span id="eclock"></span></div>
+   <div id="eres" class="eres" hidden><div id="esum"></div><div class="row"><button class="btn" id="ewrong" type="button"></button><button class="btn g" id="eagain" type="button">Uusi yritys</button></div></div>
+   <div id="equiz"></div>
+   <div class="row"><span></span><button class="btn y" id="esubmit" type="button">Lopeta ja tarkista</button></div>
+   <div id="econf" class="econf" hidden><p id="econft"></p><button class="btn" id="econfyes" type="button">Lopeta ja tarkista</button><button class="btn g" id="econfno" type="button">Jatka vastaamista</button></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#lesson{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.ltop{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px)}
+.x{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:28px;line-height:1}
+.lprog{flex:1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.lprog div{height:100%;background:var(--yel);border-radius:8px;transition:width .3s}
+.hearts{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--bad)}
+.hearts svg{width:24px;height:24px;fill:var(--bad)}
+.lbody{overflow-y:auto;padding:12px max(5vw,16px) 24px}
+.lin{max-width:640px;margin:0 auto}
+.lfoot{border-top:2px solid var(--line);padding:16px max(5vw,16px) max(16px,env(safe-area-inset-bottom))}
+.lfoot.ok{background:var(--okbg);border-color:var(--ok)}
+.lfoot.bad{background:var(--badbg);border-color:var(--bad)}
+.lfin{max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.lmsg{flex:1 1 260px}.lmsg:empty{display:none}
+.lmsg strong{display:block;font-size:20px}
+.lfoot.ok .lmsg strong{color:var(--ok)}.lfoot.bad .lmsg strong{color:var(--bad)}
+.lmsg span{font-size:15px}
+.lfoot .btn{min-width:160px}
+.lfoot.ok .btn{background:var(--ok)}.lfoot.bad .btn{background:var(--bad)}
+.end{text-align:center;padding-top:6vh}
+.end h2{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 12px}
+.end .big{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:24px 0}
+.end .big div{border:2px solid var(--line);border-radius:14px;padding:12px 20px;min-width:120px}
+.end .big b{display:block;font-size:30px;color:var(--blue)}
+</style>
+<div id="lesson" hidden role="dialog" aria-modal="true" aria-label="Oppitunti">
+ <div class="ltop">
+  <button class="x" id="lx" type="button" aria-label="Lopeta oppitunti">×</button>
+  <div class="lprog"><div id="lbar" style="width:0"></div></div>
+  <div class="hearts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span id="lh">5</span></div>
+ </div>
+ <div class="lbody"><div class="lin" id="lin"></div></div>
+ <div class="lfoot" id="lfoot"><div class="lfin"><div class="lmsg" id="lmsg"></div><button class="hbtn" id="lhintb" type="button">Vihje</button><button class="btn" id="lbtn" type="button" disabled>Tarkista</button></div></div>
+</div>
+
+<script>
+{
+const T={sub:'Substantiivit',art:'Artikkelin käyttö',adj:'Adjektiivit ja adverbit',pro:'Pronominit',ord:'Sanajärjestys',tid:'Ajanilmaukset',verb:'Verbit'};
+const Q=[
+{t:'sub',q:'Valitse artikkeli: ___ år',o:['en','ett'],c:1,e:'år on ett-sana (året). 5. luokka: monikko on sama, två år.'},
+{t:'sub',q:'Valitse artikkeli: ___ utbildning',o:['en','ett'],c:0,e:'-ning-loppuiset sanat ovat aina en-sanoja ja kuuluvat 2. luokkaan (utbildningar).'},
+{t:'sub',q:'Valitse artikkeli: ___ ämne',o:['en','ett'],c:1,e:'ämne on ett-sana (ämnet). e-loppuiset ett-sanat kuuluvat usein 4. luokkaan.'},
+{t:'sub',q:'Valitse artikkeli: ___ studentbostad',o:['en','ett'],c:0,e:'Yhdyssanassa ratkaisee viimeinen osa: en bostad → en studentbostad.'},
+{t:'sub',q:'Valitse artikkeli: ___ utbildningsprogram',o:['en','ett'],c:1,e:'Viimeinen osa ratkaisee: ett program → ett utbildningsprogram.'},
+{t:'sub',q:'Kirjoita määräinen muoto: en skola → ___',a:['skolan'],e:'Vokaaliloppuinen en-sana saa -n: skolan.'},
+{t:'sub',q:'Kirjoita määräinen muoto: ett yrke → ___',a:['yrket'],e:'Vokaaliloppuinen ett-sana saa -t: yrket.'},
+{t:'sub',q:'Kirjoita määräinen muoto: ett bibliotek → ___',a:['biblioteket'],e:'Konsonanttiloppuinen ett-sana saa -et.'},
+{t:'sub',q:'Kirjoita määräinen muoto: en lärare → ___',a:['läraren'],e:'-are-sana päättyy e-kirjaimeen, joten siihen tulee vain -n.'},
+{t:'sub',q:'Kirjoita monikko: en kurs (3) → ___',a:['kurser'],e:'3. luokka: -er.'},
+{t:'sub',q:'Kirjoita monikko: en flicka (1) → ___',a:['flickor'],e:'1. luokka: loppu-a putoaa ja tilalle tulee -or.'},
+{t:'sub',q:'Kirjoita monikko: en timme (2) → ___',a:['timmar'],e:'2. luokka: -ar. Loppu-e putoaa, kun pääte alkaa vokaalilla.'},
+{t:'sub',q:'Kirjoita monikko: ett språk (5) → ___',a:['språk'],e:'5. luokka: monikko on sama kuin yksikkö.'},
+{t:'sub',q:'Kirjoita monikko: en bok (epäs.) → ___',a:['böcker'],e:'Vokaalinvaihdos o → ö ja k → ck: böcker.'},
+{t:'sub',q:'Kirjoita monikko: en bror (epäs.) → ___',a:['bröder'],e:'Vokaalinvaihdos o → ö: bröder.'},
+{t:'sub',q:'Kirjoita monikon määräinen: ett ämne (4) → ___',a:['ämnena'],e:'4. luokka: monikkoon ämnen lisätään -a.'},
+{t:'sub',q:'Kirjoita monikon määräinen: ett företag (5) → ___',a:['företagen'],e:'5. luokan ett-sanat saavat monikon määräisessä muodossa -en.'},
+{t:'sub',q:'Kirjoita monikon määräinen: en kurs → ___',a:['kurserna'],e:'Monikkoon kurser lisätään -na.'},
+{t:'sub',q:'Määräinen muoto on praktikanten. Mikä on perusmuoto?',o:['en praktikant','ett praktikant'],c:0,e:'Pääte -en paljastaa en-sanan.'},
+
+{t:'art',q:'Hon är ___ .',o:['en lärare','lärare','läraren'],c:1,e:'Ammatti är/bli/som-sanan jälkeen ilmaistaan ilman artikkelia.'},
+{t:'art',q:'Hon är ___ .',o:['en bra lärare','bra lärare','bra läraren'],c:0,e:'Kun ammatin eteen tulee adjektiivi, artikkeli palaa.'},
+{t:'art',q:'Han jobbar som ___ .',o:['en programmerare','programmerare'],c:1,e:'som + ammatti → ei artikkelia.'},
+{t:'art',q:'Jag dricker ___ varje morgon.',o:['ett kaffe','kaffe','kaffet'],c:1,e:'Ainesana yleisesti puhuttaessa → ei artikkelia.'},
+{t:'art',q:'Hon spelar ___ .',o:['en gitarr','gitarr','gitarren'],c:1,e:'Kiinteä sanonta: spela gitarr.'},
+{t:'art',q:'Vi åker ___ till jobbet.',o:['ett tåg','tåg','tåget'],c:1,e:'Kiinteä sanonta: åka tåg / buss / bil.'},
+{t:'art',q:'Annika bor i ett hus. ___ är gammalt.',o:['Ett hus','Huset','Hus'],c:1,e:'Toinen maininta → määräinen muoto.'},
+{t:'art',q:'Anna älskar sitt ___ .',o:['hus','huset','ett hus'],c:0,e:'Omistussanan jälkeen substantiivi on perusmuodossa.'},
+{t:'art',q:'Anders, öppna ___ !',o:['en dörr','dörren'],c:1,e:'Molemmat tietävät, mistä ovesta puhutaan → määräinen.'},
+{t:'art',q:'Läser du ___ ?',o:['böcker','böckerna'],c:0,e:'Yleisesti kirjoista → epämääräinen monikko.'},
+{t:'art',q:'Jag läste ___ som du pratade om.',o:['en bok','boken'],c:1,e:'som-lause rajaa tietyn kirjan → määräinen.'},
+{t:'art',q:'Vem har pengarna? tarkoittaa…',o:['Kenellä on rahaa?','Kenellä on rahat?'],c:1,e:'pengarna on määräinen: ne tietyt rahat.'},
+
+{t:'adj',q:'Taivuta ny: ett ___ jobb',a:['nytt'],e:'Pitkä vokaali lopussa → ett-muoto saa -tt.'},
+{t:'adj',q:'Taivuta gammal: många ___ hus',a:['gamla'],e:'Monikko → a-muoto. -al-loppuisesta putoaa a, ja mm lyhenee: gamla.'},
+{t:'adj',q:'Taivuta god: ett ___ äpple',a:['gott'],e:'d muuttuu t:ksi: gott.'},
+{t:'adj',q:'Taivuta vacker: ___ blommor',a:['vackra'],e:'-er-loppuisesta putoaa e a-muodossa.'},
+{t:'adj',q:'Taivuta fin: de ___ planerna',a:['fina'],e:'Kaksoismääräisyys: de + a-muoto + määräinen substantiivi.'},
+{t:'adj',q:'Taivuta enkel: monikko ___',a:['enkla'],e:'-el-loppuisesta putoaa e: enkla.'},
+{t:'adj',q:'ett ___ hus (pieni)',o:['liten','litet','lilla','små'],c:1,e:'liten – litet – lilla – små. ett-sana → litet.'},
+{t:'adj',q:'det ___ huset (pieni)',o:['liten','litet','lilla','små'],c:2,e:'Yksikön määräinen muoto → lilla.'},
+{t:'adj',q:'tre ___ barn (pieni)',o:['liten','litet','lilla','små'],c:3,e:'Monikko → små.'},
+{t:'adj',q:'Filmen är ___ . (lång)',o:['lång','långt','långa'],c:0,e:'är-verbin jälkeen adjektiivi taipuu tekijän mukaan: filmen on en-sana.'},
+{t:'adj',q:'Vårt kafé är ___ . (öppen)',o:['öppen','öppet','öppna'],c:1,e:'Tekijä kafé on ett-sana → öppet.'},
+{t:'adj',q:'Alla våra butiker är ___ . (öppen)',o:['öppen','öppet','öppna'],c:2,e:'Monikko → öppna (e putoaa pois).'},
+{t:'adj',q:'Hennes ___ hus (gammal)',o:['gammal','gammalt','gamla'],c:2,e:'Omistussanan jälkeen substantiivin edessä adjektiivi on aina a-muodossa.'},
+{t:'adj',q:'Är ditt arbete ___ ? (tung)',o:['tung','tungt','tunga'],c:1,e:'Adjektiivi on är-verbin jälkeen, joten se taipuu tekijän arbete (ett) mukaan.'},
+{t:'adj',q:'ett ___ alternativ (hyvä)',o:['bra','brat','bras'],c:0,e:'bra ei taivu koskaan.'},
+{t:'adj',q:'Det är ___ att vila.',o:['skön','skönt','sköna'],c:1,e:'Det är + adjektiivi + att → t-muoto.'},
+{t:'adj',q:'Gunvald kör för ___ .',o:['snabb','snabbt','snabba'],c:1,e:'Kuvaa verbiä (miten?) → adverbi, pääte -t.'},
+{t:'adj',q:'Jag gick ___ efter jobbet.',o:['hem','hemma','hemifrån'],c:0,e:'Liike (mihin?) → hem.'},
+{t:'adj',q:'Vi stannade ___ hela kvällen.',o:['hem','hemma','hemifrån'],c:1,e:'Paikka (missä?) → hemma.'},
+{t:'adj',q:'Vi satt ___ hela dagen i solen.',o:['ut','ute'],c:1,e:'Paikka → ute. Liike → ut.'},
+{t:'adj',q:'Kirjoita määräinen muoto: en vit hund → ___',a:['den vita hunden'],e:'den + a-muoto + määräinen substantiivi.'},
+
+{t:'pro',q:'Jag tvättar ___ .',o:['mig','sig','mitt'],c:0,e:'Refleksiivi: jag → mig.'},
+{t:'pro',q:'De gifte ___ i fjol.',o:['dem','sig','sin'],c:1,e:'Kolmas persoona (myös monikko) → sig.'},
+{t:'pro',q:'Ni ska inte oroa ___ !',o:['er','sig','ni'],c:0,e:'Refleksiivi: ni → er.'},
+{t:'pro',q:'Vi lär ___ svenska.',o:['oss','vi','sig'],c:0,e:'lära sig: vi → oss.'},
+{t:'pro',q:'Gunde träffar ___ pappa en gång i månaden.',o:['hans','sin'],c:1,e:'Isä on tekijän (Gunden) oma → sin.'},
+{t:'pro',q:'Känner du Gunde? ___ pappa jobbar i Norge.',o:['Hans','Sin'],c:0,e:'Omistettu sana on itse tekijä, eikä sin voi olla osa tekijää.'},
+{t:'pro',q:'Annas bror och ___ fru bor i Danmark.',o:['sin','hans'],c:1,e:'och-sanan jälkeen tekijässä ei koskaan tule sin.'},
+{t:'pro',q:'Kalle reparerar hans cykel. Kenen pyörä?',o:['Kallen oma','jonkun toisen miehen'],c:1,e:'hans = jonkun toisen. Oma olisi sin cykel.'},
+{t:'pro',q:'Kalle och Anna berättade att ___ resa hade gått bra.',o:['sin','deras'],c:1,e:'resa on sivulauseen tekijä, joten sin ei käy.'},
+{t:'pro',q:'Det här är ___ första studieår.',o:['min','mitt','mina'],c:1,e:'studieår on ett-sana → mitt.'},
+{t:'pro',q:'Hur mår ___ barn? (kaksi lasta)',o:['din','ditt','dina'],c:2,e:'Monikko → dina.'},
+{t:'pro',q:'Jag bor här med ___ familj.',o:['sin','min','mitt'],c:1,e:'Tekijä on jag → min. sin vain 3. persoonalle.'},
+{t:'pro',q:'Såg du ___ igår? (= Kurt)',o:['han','honom','hans'],c:1,e:'Objekti: han → honom.'},
+{t:'pro',q:'Hälsa ___ från mig! (= Lisa)',o:['hon','henne','hennes'],c:1,e:'Objekti: hon → henne.'},
+{t:'pro',q:'Jag läste en bok. ___ var bra.',o:['Den','Det','De'],c:0,e:'en bok → den.'},
+{t:'pro',q:'Vi hade ett prov. ___ var svårt.',o:['Den','Det','De'],c:1,e:'ett prov → det.'},
+{t:'pro',q:'Mina vänner – jag är tacksam att ha ___ .',o:['de','dem','den'],c:1,e:'Monikon objekti → dem (äännetään "dom").'},
+
+{t:'ord',q:'Idag ___ svenska.',o:['jag läser','läser jag'],c:1,e:'Verbi toisena: lause alkaa muulla kuin tekijällä → käänteinen.'},
+{t:'ord',q:'När jag var yngre ___ flera sommarjobb.',o:['jag hade','hade jag'],c:1,e:'Alussa oleva sivulause vie 1. paikan → verbi heti perään.'},
+{t:'ord',q:'Om jag har tid ___ gärna med.',o:['jag kommer','kommer jag'],c:1,e:'Sivulause 1. paikalla → käänteinen järjestys.'},
+{t:'ord',q:'Till min utbildning ___ frisör.',o:['jag är','är jag'],c:1,e:'Lause alkaa muulla kuin tekijällä → är jag.'},
+{t:'ord',q:'Visste du att Anna ___ på gym?',o:['tränar ofta','ofta tränar'],c:1,e:'Sivulauseessa liikkuva määre (ofta, inte) tulee verbin eteen.'},
+{t:'ord',q:'Jag vet att han ___ .',o:['kommer inte','inte kommer'],c:1,e:'Sivulause: inte verbin eteen.'},
+{t:'ord',q:'Varför ___ studera engelska?',o:['du vill','vill du'],c:1,e:'Kysymyssana alussa → verbi + tekijä.'},
+{t:'ord',q:'Jag undrar varför ___ studera engelska.',o:['du vill','vill du'],c:0,e:'Epäsuora kysymys on sivulause → suora järjestys.'},
+{t:'ord',q:'Mikä on oikein?',o:['Har du inte fått mejlet?','Har du fått inte mejlet?','Du har inte fått mejlet har?'],c:0,e:'Kysymys: verbi + tekijä + inte + muu verbi.'},
+{t:'ord',q:'Hemma har vi mycket att göra. Sanajärjestys on…',o:['suora','käänteinen'],c:1,e:'Verbi har tulee ennen tekijää vi.'},
+{t:'ord',q:'Sivulauseen sanajärjestys on…',o:['aina suora','aina käänteinen','kumpi tahansa'],c:0,e:'Sivulauseessa tekijä tulee aina ennen verbiä.'},
+{t:'ord',q:'Liikkuva määre (inte, ofta) suorassa päälauseessa tulee…',o:['verbin perään','verbin eteen'],c:0,e:'Anna tränar ofta. Sivulauseessa se tulee verbin eteen.'},
+
+{t:'tid',q:'Bertil drack kaffe ___ .',o:['på morgonen','i morgon','i morse'],c:2,e:'Mennyt → i morse (tänä aamuna).'},
+{t:'tid',q:'Bertil ska inte dricka kaffe ___ .',o:['på morgonen','i morgon','i morse'],c:1,e:'Tuleva → i morgon (huomenna).'},
+{t:'tid',q:'Bertil dricker kaffe ___ .',o:['på morgonen','i morgon','i morse'],c:0,e:'Tapa → på morgonen (aamuisin).'},
+{t:'tid',q:'Det var varmt ___ .',o:['i sommar','i somras','på sommaren'],c:1,e:'Mennyt → i somras (viime kesänä).'},
+{t:'tid',q:'Vi hade två möten ___ .',o:['på måndag','i måndags','på måndagarna'],c:1,e:'Mennyt → i måndags (viime maanantaina).'},
+{t:'tid',q:'Anna flyttade hit ___ .',o:['om två år','för två år sedan','i två år'],c:1,e:'Mennyt hetki → för … sedan (… sitten).'},
+{t:'tid',q:'Jag har studerat svenska ___ .',o:['om två år','för två år sedan','i två år'],c:2,e:'Perfekti + kesto → i två år.'},
+{t:'tid',q:'Jag blir färdig med studierna ___ .',o:['om två år','för två år sedan','i två år'],c:0,e:'Tulevaisuus → om (… päästä).'},
+{t:'tid',q:'Klockan är tjugo i fyra =',o:['3.40','4.20','4.40'],c:0,e:'i = vaille. Kaksikymmentä vaille neljä.'},
+{t:'tid',q:'Klockan är fem över halv fem =',o:['4.35','5.35','4.25'],c:0,e:'halv fem = 4.30 (puoli viisi), viisi yli = 4.35.'},
+{t:'tid',q:'Klockan är kvart i två =',o:['1.45','2.15','2.45'],c:0,e:'Varttia vaille kaksi.'},
+{t:'tid',q:'Kirjoita: Jag är född den ___ maj. (4.)',a:['fjärde'],e:'Järjestysluku: fjärde. Kuukausi pienellä, ei i-sanaa.'},
+{t:'tid',q:'Kirjoita järjestysluku: kolmas = ___',a:['tredje'],e:'första, andra, tredje, fjärde, femte…'},
+{t:'tid',q:'Kirjoita järjestysluku: kahdeksas = ___',a:['åttonde'],e:'åttonde. Hon går i åttonde klass.'},
+{t:'tid',q:'___ ska jag åka till Grekland.',o:['Nästa veckan','Nästa vecka','I nästa vecka'],c:1,e:'nästa + perusmuoto, ei prepositiota.'},
+{t:'tid',q:'Jag flyttade ___ .',o:['förra månaden','förra månad','i månad'],c:0,e:'förra + määräinen muoto.'},
+{t:'tid',q:'Idag är det torsdag. I går var det ___ .',a:['onsdag'],e:'måndag, tisdag, onsdag, torsdag, fredag, lördag, söndag.'},
+{t:'tid',q:'i fjol =',o:['viime vuonna','ensi vuonna','tänä vuonna'],c:0,e:'i fjol = förra året.'},
+{t:'tid',q:'Anders ringde mig ___ .',o:['i övermorgon','i morgon bitti','i förrgår'],c:2,e:'Mennyt verbi → i förrgår (toissapäivänä).'},
+
+{t:'verb',q:'Vill du ___ komma med?',o:['att','– (ei mitään)'],c:1,e:'Apuverbin (vill, kan, ska, måste, brukar) jälkeen ei att.'},
+{t:'verb',q:'Gillar du ___ studera?',o:['att','– (ei mitään)'],c:0,e:'Tavallisen verbin jälkeen tulee att.'},
+{t:'verb',q:'Det kommer ___ regna.',o:['att','– (ei mitään)'],c:0,e:'kommer att + perusmuoto = tulevaisuus.'},
+{t:'verb',q:'Jag brukar ___ jogga.',o:['att','– (ei mitään)'],c:1,e:'brukar toimii apuverbinä.'},
+{t:'verb',q:'Vi har möjlighet ___ studera på distans.',o:['att','– (ei mitään)'],c:0,e:'Substantiivin jälkeen tulee att.'},
+{t:'verb',q:'Anna är bra på ___ lära sig nytt.',o:['att','– (ei mitään)'],c:0,e:'Preposition jälkeen tulee att.'},
+{t:'verb',q:'skriva – skriver – ___ – skrivit',a:['skrev'],e:'Vokaalinvaihdos i → e.'},
+{t:'verb',q:'bli – blir – blev – ___',a:['blivit'],e:'Supiini: blivit.'},
+{t:'verb',q:'börja (I) – ___ – började – börjat',a:['börjar'],e:'1. ryhmä: perusmuoto + r.'},
+{t:'verb',q:'leva (IIa) – lever – ___ – levt',a:['levde'],e:'IIa: -de.'},
+{t:'verb',q:'köpa (IIb) – köper – ___ – köpt',a:['köpte'],e:'IIb: vartalo päättyy soinnittomaan (k, p, s, t, x) → -te.'},
+{t:'verb',q:'göra – gör – gjorde – ___',a:['gjort'],e:'Epäsäännöllinen: gjort.'},
+{t:'verb',q:'ta – tar – ___ – tagit',o:['tåg','tog','tagde'],c:1,e:'Imperfekti tog. tåg tarkoittaa junaa.'},
+{t:'verb',q:'veta – vet – ___ – vetat',o:['vetade','visste','vet'],c:1,e:'Epäsäännöllinen: visste.'},
+{t:'verb',q:'Hon har ___ sina läxor.',o:['gjort','gör','göra'],c:0,e:'har + supiini.'},
+{t:'verb',q:'De ___ lunch just nu.',o:['äter','åt','har ätit'],c:0,e:'just nu → preesens.'},
+{t:'verb',q:'Jag sitter och ___ på musik.',o:['lyssnar','att lyssna','lyssna'],c:0,e:'sitter och + sama aikamuoto.'},
+{t:'verb',q:'Jag ___ till Stockholm nästa vecka.',o:['åker','går'],c:0,e:'åka = kulkuneuvolla, gå = kävellen.'},
+{t:'verb',q:'Mikä ei ilmaise futuuria?',o:['Jag ska flytta.','Jag kommer att flytta.','Jag vill flytta.','Jag tänker flytta.'],c:2,e:'vill = haluan. Halu ei ole tuleva teko.'}
+];
+// ---- lisätehtävät taulukoista (järjestys pysyy samana, jotta tallennetut tulokset säilyvät) ----
+Object.assign(T,{num:'Numerot',jarj:'Järjestysluvut',kal:'Viikonpäivät, kuukaudet ja vuodenajat'});
+{
+const add=x=>Q.push(x);
+const NUM=[[0,['noll']],[1,['ett','en']],[2,['två']],[3,['tre']],[4,['fyra']],[5,['fem']],[6,['sex']],[7,['sju']],[8,['åtta']],[9,['nio']],[10,['tio']],[11,['elva']],[12,['tolv']],[13,['tretton']],[14,['fjorton']],[15,['femton']],[16,['sexton']],[17,['sjutton']],[18,['arton']],[19,['nitton']],[20,['tjugo']],[30,['trettio']],[40,['fyrtio']],[50,['femtio']],[60,['sextio']],[70,['sjuttio']],[80,['åttio']],[90,['nittio']],[100,['hundra','etthundra','ett hundra']],[1000,['tusen','ettusen','ett tusen']],
+[21,['tjugoett','tjugoen','tjugo ett']],[34,['trettiofyra']],[47,['fyrtiosju']],[58,['femtioåtta']],[66,['sextiosex']],[72,['sjuttiotvå']],[85,['åttiofem']],[99,['nittionio']],[250,['tvåhundrafemtio']],[365,['trehundrasextiofem']],[2026,['tvåtusentjugosex']]];
+const ne=n=>n===1?'1 = en (en-sanan kanssa) tai ett (ett-sanan kanssa ja laskettaessa).':n>=13&&n<=19?'Luvut 13–19 päättyvät -ton.':n%10===0&&n>=30&&n<=90?'Kymmenet 30–90 päättyvät -tio. Poikkeus: 20 = tjugo.':n>=100?'Ruotsissa luku kirjoitetaan yhteen: satojen, kymmenten ja ykkösten sanat peräkkäin.':n>20&&n<100?'Kymmenet ensin, sitten ykköset, yhteen kirjoitettuna.':'Perusluku: opettele ulkoa.';
+NUM.forEach(([n,a])=>add({t:'num',q:`Kirjoita ruotsiksi: ${n}`,a,e:ne(n)}));
+[['sjutton',17,70,7],['fjorton',14,40,4],['sextio',60,16,6],['åttio',80,18,8],['tjugo',20,12,2],['nittio',90,19,9],['tretton',13,30,3],['femtio',50,15,5],['tolv',12,20,2],['fyrtio',40,14,4]].forEach(([w,r,d1,d2])=>add({t:'num',q:`Mikä luku on "${w}"?`,o:[String(r),String(d1),String(d2)],c:0,e:'-ton = 13–19, -tio = kymmenet. Varo sekoittamasta niitä.'}));
+add({t:'num',q:'Jag har ___ bror. (1)',o:['en','ett'],c:0,e:'en bror on en-sana, joten yksi = en.'});
+add({t:'num',q:'Vi har ___ barn. (1)',o:['en','ett'],c:1,e:'ett barn on ett-sana, joten yksi = ett.'});
+
+const ORD=[[1,'första'],[2,'andra'],[3,'tredje'],[4,'fjärde'],[5,'femte'],[6,'sjätte'],[7,'sjunde'],[8,'åttonde'],[9,'nionde'],[10,'tionde'],[11,'elfte'],[12,'tolfte'],[13,'trettonde'],[14,'fjortonde'],[15,'femtonde'],[16,'sextonde'],[17,'sjuttonde'],[18,'artonde'],[19,'nittonde'],[20,'tjugonde'],[21,'tjugoförsta'],[22,'tjugoandra'],[24,'tjugofjärde'],[30,'trettionde'],[31,'trettioförsta'],[100,'hundrade']];
+const oe=n=>n<=12?'Järjestysluvut 1–12 opetellaan ulkoa.':n>=13&&n<=19?'13–19: perusluku + -de.':n%10===0?'Kymmenet: + -nde (tjugonde, trettionde).':n===100?'hundra + -de.':'Yhdistelmissä vain viimeinen osa on järjestysluku.';
+ORD.forEach(([n,w])=>add({t:'jarj',q:`Kirjoita järjestyslukuna: ${n}.`,a:[w],e:oe(n)}));
+add({t:'jarj',q:'Miten "andra" lyhennetään?',o:['2:a','2:e','2.'],c:0,e:'-a, jos sana päättyy a:han (första, andra), muuten -e.'});
+add({t:'jarj',q:'Miten "tredje" lyhennetään?',o:['3:a','3:e','3.'],c:1,e:'tredje päättyy e:hen → 3:e.'});
+add({t:'jarj',q:'Miten "tjugoförsta" lyhennetään?',o:['21:a','21:e'],c:0,e:'Viimeinen osa första päättyy a:han → 21:a.'});
+add({t:'jarj',q:'den fjärde i femte =',o:['4.5.','5.4.','4.15.'],c:0,e:'Päivä ensin, i + kuukauden järjestysluku.'});
+add({t:'jarj',q:'den första maj =',o:['1.5.','5.1.','1.3.'],c:0,e:'maj on toukokuu, 5. kuukausi.'});
+add({t:'jarj',q:'Idag är det den ___ december. (13.)',a:['trettonde'],e:'Päivämäärä: den + järjestysluku + kuukausi.'});
+add({t:'jarj',q:'Jag fyller år den ___ juli. (24.)',a:['tjugofjärde'],e:'tjugo + fjärde, yhteen kirjoitettuna.'});
+add({t:'jarj',q:'Hon går i ___ klass. (8.)',a:['åttonde'],e:'Luokka ilmaistaan ilman artikkelia: gå i åttonde klass.'});
+add({t:'jarj',q:'Det här är ___ gången. (ensimmäinen)',o:['första','förste','en'],c:0,e:'den/det första + määräinen muoto: första gången.'});
+add({t:'jarj',q:'Järjestysluku ja substantiivi: ensimmäinen päivä =',o:['den första dagen','första dag','den första dag'],c:0,e:'den + järjestysluku + määräinen muoto. Järjestysluku ei taivu.'});
+
+const WD=[['maanantai','måndag'],['tiistai','tisdag'],['keskiviikko','onsdag'],['torstai','torsdag'],['perjantai','fredag'],['lauantai','lördag'],['sunnuntai','söndag']];
+WD.forEach(([f,s])=>add({t:'kal',q:`Kirjoita ruotsiksi: ${f}`,a:[s],e:'Viikonpäivät kirjoitetaan pienellä ja päättyvät -dag.'}));
+WD.forEach(([f,s],i)=>add({t:'kal',q:`Mikä päivä tulee päivän "${s}" jälkeen?`,a:[WD[(i+1)%7][1]],e:'måndag, tisdag, onsdag, torsdag, fredag, lördag, söndag.'}));
+const MO=[['tammikuu','januari'],['helmikuu','februari'],['maaliskuu','mars'],['huhtikuu','april'],['toukokuu','maj'],['kesäkuu','juni'],['heinäkuu','juli'],['elokuu','augusti'],['syyskuu','september'],['lokakuu','oktober'],['marraskuu','november'],['joulukuu','december']];
+MO.forEach(([f,s])=>add({t:'kal',q:`Kirjoita ruotsiksi: ${f}`,a:[s],e:'Kuukaudet kirjoitetaan pienellä. Huomaa mars, maj ja augusti.'}));
+[['mars',3,[5,1]],['maj',5,[3,6]],['augusti',8,[6,10]],['oktober',10,[8,11]],['juni',6,[7,5]],['september',9,[7,11]]].forEach(([m,n,d])=>add({t:'kal',q:`Monesko kuukausi on ${m}?`,o:[n+'.',d[0]+'.',d[1]+'.'],c:0,e:'januari 1, februari 2, mars 3, april 4, maj 5, juni 6, juli 7, augusti 8, september 9, oktober 10, november 11, december 12.'}));
+[['kevät','vår'],['kesä','sommar'],['syksy','höst'],['talvi','vinter']].forEach(([f,s])=>add({t:'kal',q:`Kirjoita ruotsiksi: ${f}`,a:[s,'en '+s],e:'Vuodenajat: vår, sommar, höst, vinter (kaikki en-sanoja).'}));
+[['aamu','morgon'],['aamupäivä','förmiddag'],['iltapäivä','eftermiddag'],['ilta','kväll'],['yö','natt'],['päivä','dag']].forEach(([f,s])=>add({t:'kal',q:`Kirjoita ruotsiksi: ${f}`,a:[s,'en '+s],e:'Vuorokaudenajat: morgon, förmiddag, eftermiddag, kväll, natt.'}));
+[['viikko','en vecka'],['kuukausi','en månad'],['vuosi','ett år'],['vuorokausi','ett dygn'],['tunti','en timme'],['minuutti','en minut'],['viikonloppu','en helg']].forEach(([f,s])=>add({t:'kal',q:`Kirjoita ruotsiksi artikkelin kanssa: ${f}`,a:[s],e:'Opettele aikasanat aina artikkelin kanssa.'}));
+add({t:'kal',q:'Viikonpäivät ja kuukaudet kirjoitetaan ruotsissa…',o:['pienellä','isolla'],c:0,e:'Kuten suomessa: måndag, januari.'});
+add({t:'kal',q:'Vilken är den sjätte dagen i veckan?',a:['lördag'],e:'Viikko alkaa maanantaista: 6. päivä on lördag.'});
+add({t:'kal',q:'Vilken är den tolfte månaden?',a:['december'],e:'december on vuoden 12. kuukausi.'});
+
+[['tjugo i fyra','3.40',['4.20','4.40']],['kvart över tre','3.15',['2.45','3.45']],['halv sju','6.30',['7.30','6.00']],['tio över åtta','8.10',['7.50','8.50']],['tio i tio','9.50',['10.10','10.50']],['fem i halv tolv','11.25',['12.25','11.35']],['fem över halv tre','2.35',['3.35','3.25']],['tjugo över nio','9.20',['8.40','9.40']]].forEach(([w,r,d])=>add({t:'tid',q:`Klockan är ${w} =`,o:[r,...d],c:0,e:'över = yli, i = vaille, halv = puoli SEURAAVAA tuntia (halv sju = 6.30).'}));
+[['7.30','halv åtta'],['8.15','kvart över åtta'],['5.45','kvart i sex'],['10.50','tio i elva'],['6.05','fem över sex'],['12.00','tolv']].forEach(([n,w])=>add({t:'tid',q:`Sano ruotsiksi (klockan är …): ${n}`,a:[w,'klockan är '+w],e:'Muista: halv = puoli seuraavaa tuntia.'}));
+[['toissapäivänä','i förrgår'],['eilen','i går','igår'],['tänään','i dag','idag'],['huomenna','i morgon','imorgon'],['ylihuomenna','i övermorgon'],['tänä aamuna (mennyt)','i morse'],['tänä iltana','i kväll','ikväll'],['viime talvena','i vintras'],['viime syksynä','i höstas'],['viime keväänä','i våras'],['viime vuonna','i fjol','förra året'],['ensi viikolla','nästa vecka'],['viime viikolla','förra veckan'],['joka päivä','varje dag'],['viikonloppuna','i helgen']].forEach(([f,...s])=>add({t:'tid',q:`Kirjoita ruotsiksi: ${f}`,a:s,e:'Mennyt aika saa usein -s:n: i vintras, i måndags. nästa + perusmuoto, förra + määräinen.'}));
+add({t:'tid',q:'Hur dags börjar filmen? Kysymys tarkoittaa…',o:['Mihin aikaan elokuva alkaa?','Minä päivänä elokuva alkaa?'],c:0,e:'Hur dags / vilken tid / när = mihin aikaan.'});
+
+[['en man','män'],['en fot','fötter'],['en hand','händer'],['en stad','städer'],['en son','söner'],['en dotter','döttrar'],['en mus','möss'],['en tand','tänder'],['en natt','nätter'],['ett öga','ögon'],['ett öra','öron']].forEach(([s,p])=>add({t:'sub',q:`Kirjoita monikko (epäs.): ${s} → ___`,a:[p],e:'Epäsäännöllinen monikko: usein vokaalinvaihdos (a → ä, o → ö).'}));
+
+[['jag','mig','minä','minut, minua'],['du','dig','sinä','sinut, sinua'],['han','honom','hän (mies)','hänet, häntä'],['hon','henne','hän (nainen)','hänet, häntä'],['vi','oss','me','meidät, meitä'],['ni','er','te','teidät, teitä'],['de','dem','he','heidät, heitä']].forEach(([s,o,f,fo])=>add({t:'pro',q:`Objektimuoto: ${s} (${f}) → ___ (${fo})`,a:[o],e:'Objektimuoto tulee verbin tai preposition jälkeen: Jag ser henne. med oss.'}));
+[['jag','mig','pesen itseni'],['du','dig','peset itsesi'],['han','sig','hän pesee itsensä'],['vi','oss','pesemme itsemme'],['ni','er','pesette itsenne'],['de','sig','he pesevät itsensä']].forEach(([s,o,f])=>add({t:'pro',q:`Refleksiivi: ${s} tvättar ___ (${f})`,a:[o],e:'mig, dig, oss, er, ja kolmannessa persoonassa aina sig.'}));
+[['minun (en-sana)','min'],['minun (ett-sana)','mitt'],['minun (monikko)','mina'],['sinun (ett-sana)','ditt'],['meidän (en-sana)','vår'],['meidän (ett-sana)','vårt'],['teidän (monikko)','era'],['heidän','deras'],['hänen (nainen)','hennes'],['hänen (mies)','hans']].forEach(([f,s])=>add({t:'pro',q:`Kirjoita ruotsiksi: ${f}`,a:[s],e:'min/din/sin/vår/er taipuvat: -tt ett-sanalle, -a monikolle. hans, hennes, hens ja deras eivät taivu.'}));
+
+const IV=[['gå','gick','gått','mennä'],['se','såg','sett','nähdä'],['komma','kom','kommit','tulla'],['äta','åt','ätit','syödä'],['dricka','drack','druckit','juoda'],['sova','sov','sovit','nukkua'],['säga','sa','sagt','sanoa'],['vara','var','varit','olla'],['ha','hade','haft','omistaa'],['ge','gav','gett','antaa'],['stå','stod','stått','seistä'],['sitta','satt','suttit','istua'],['ligga','låg','legat','maata'],['springa','sprang','sprungit','juosta'],['få','fick','fått','saada'],['kunna','kunde','kunnat','osata'],['vilja','ville','velat','haluta'],['finnas','fanns','funnits','olla olemassa'],['heta','hette','hetat','olla nimeltään'],['förstå','förstod','förstått','ymmärtää'],['flyga','flög','flugit','lentää']];
+const alt={sa:['sa','sade'],gett:['gett','givit']};
+IV.forEach(([p,i,s,f])=>{
+ add({t:'verb',q:`Imperfekti: ${p} (${f}) → ___`,a:alt[i]||[i],e:`${p} – ${i} – ${s}. Epäsäännöllinen: opettele ulkoa.`});
+ add({t:'verb',q:`Supiini: har ___ (${p}, ${f})`,a:alt[s]||[s],e:`${p} – ${i} – ${s}. Supiinia käytetään har-verbin kanssa.`});
+});
+add({t:'verb',q:'bo (III) – bor – ___ – bott',a:['bodde'],e:'3. ryhmä: lyhyet vokaaliloppuiset verbit, imperfekti -dde, supiini -tt.'});
+add({t:'verb',q:'tro (III) – tror – trodde – ___',a:['trott'],e:'3. ryhmä: supiini -tt.'});
+add({t:'verb',q:'läsa (IIb) – läser – ___ – läst',a:['läste'],e:'s on soinniton → -te.'});
+add({t:'verb',q:'ringa (IIa) – ringer – ___ – ringt',a:['ringde'],e:'g ei ole soinniton → -de.'});
+add({t:'verb',q:'prata (I) – pratar – ___ – pratat',a:['pratade'],e:'1. ryhmä: perusmuoto + de.'});
+}
+
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// suomennokset pronominilauseisiin (näytetään vastauksen jälkeen)
+{const FI={
+'Jag tvättar ___ .':'Peseydyn (pesen itseni).',
+'De gifte ___ i fjol.':'He menivät naimisiin viime vuonna.',
+'Ni ska inte oroa ___ !':'Älkää huolestuko!',
+'Vi lär ___ svenska.':'Opiskelemme ruotsia.',
+'Gunde träffar ___ pappa en gång i månaden.':'Gunde tapaa isäänsä kerran kuukaudessa.',
+'Känner du Gunde? ___ pappa jobbar i Norge.':'Tunnetko Gunden? Hänen isänsä on töissä Norjassa.',
+'Annas bror och ___ fru bor i Danmark.':'Annan veli ja hänen vaimonsa asuvat Tanskassa.',
+'Kalle reparerar hans cykel. Kenen pyörä?':'Kalle korjaa hänen (jonkun toisen miehen) pyöräänsä.',
+'Kalle och Anna berättade att ___ resa hade gått bra.':'Kalle ja Anna kertoivat, että heidän matkansa oli sujunut hyvin.',
+'Det här är ___ första studieår.':'Tämä on ensimmäinen opiskeluvuoteni.',
+'Hur mår ___ barn? (kaksi lasta)':'Mitä lapsillesi kuuluu?',
+'Jag bor här med ___ familj.':'Asun täällä perheeni kanssa.',
+'Såg du ___ igår? (= Kurt)':'Näitkö hänet eilen?',
+'Hälsa ___ från mig! (= Lisa)':'Sano hänelle terveisiä minulta!',
+'Jag läste en bok. ___ var bra.':'Luin kirjan. Se oli hyvä.',
+'Vi hade ett prov. ___ var svårt.':'Meillä oli koe. Se oli vaikea.',
+'Mina vänner – jag är tacksam att ha ___ .':'Ystäväni – olen kiitollinen, että minulla on heidät.'
+};Q.forEach(x=>{if(FI[x.q])x.fi=FI[x.q]})}
+{const F={"0": "ett år = vuosi", "1": "en utbildning = koulutus", "2": "ett ämne = (oppi)aine", "3": "en studentbostad = opiskelija-asunto", "4": "ett utbildningsprogram = koulutusohjelma", "5": "skolan = (se) koulu", "6": "yrket = (se) ammatti", "7": "biblioteket = (se) kirjasto", "8": "läraren = (se) opettaja", "9": "kurser = kursseja", "10": "flickor = tyttöjä", "11": "timmar = tunteja", "12": "språk = kieliä", "13": "böcker = kirjoja", "14": "bröder = veljiä", "15": "ämnena = (ne) aineet", "16": "företagen = (ne) yritykset", "17": "kurserna = (ne) kurssit", "18": "en praktikant = harjoittelija", "19": "Hän on opettaja.", "20": "Hän on hyvä opettaja.", "21": "Hän työskentelee ohjelmoijana.", "22": "Juon kahvia joka aamu.", "23": "Hän soittaa kitaraa.", "24": "Menemme junalla töihin.", "25": "Annika asuu talossa. Talo on vanha.", "26": "Anna rakastaa taloaan.", "27": "Anders, avaa ovi!", "28": "Luetko kirjoja?", "29": "Luin sen kirjan, josta puhuit.", "30": "Kenellä on rahat?", "31": "ett nytt jobb = uusi työ", "32": "många gamla hus = monta vanhaa taloa", "33": "ett gott äpple = hyvä omena", "34": "vackra blommor = kauniita kukkia", "35": "de fina planerna = ne hienot suunnitelmat", "36": "enkla = yksinkertaisia", "37": "ett litet hus = pieni talo", "38": "det lilla huset = se pieni talo", "39": "tre små barn = kolme pientä lasta", "40": "Elokuva on pitkä.", "41": "Kahvilamme on auki.", "42": "Kaikki myymälämme ovat auki.", "43": "hennes gamla hus = hänen vanha talonsa", "44": "Onko työsi raskasta?", "45": "ett bra alternativ = hyvä vaihtoehto", "46": "On mukava levätä.", "47": "Gunvald ajaa liian lujaa.", "48": "Menin kotiin töiden jälkeen.", "49": "Jäimme kotiin koko illaksi.", "50": "Istuimme ulkona koko päivän auringossa.", "51": "den vita hunden = se valkoinen koira", "69": "Tänään luen ruotsia.", "70": "Kun olin nuorempi, minulla oli useita kesätöitä.", "71": "Jos minulla on aikaa, tulen mielelläni mukaan.", "72": "Koulutukseltani olen kampaaja.", "73": "Tiesitkö, että Anna treenaa usein salilla?", "74": "Tiedän, että hän ei tule.", "75": "Miksi haluat opiskella englantia?", "76": "Mietin, miksi haluat opiskella englantia.", "77": "Etkö ole saanut sähköpostia?", "78": "Kotona meillä on paljon tekemistä.", "81": "Bertil joi kahvia tänä aamuna.", "82": "Bertil ei juo kahvia huomenna.", "83": "Bertil juo kahvia aamuisin.", "84": "Viime kesänä oli lämmintä.", "85": "Meillä oli kaksi kokousta viime maanantaina.", "86": "Anna muutti tänne kaksi vuotta sitten.", "87": "Olen opiskellut ruotsia kaksi vuotta.", "88": "Valmistun kahden vuoden päästä.", "89": "Kello on kaksikymmentä vaille neljä.", "90": "Kello on viisi yli puoli viisi.", "91": "Kello on varttia vaille kaksi.", "92": "Olen syntynyt neljäs toukokuuta.", "95": "Ensi viikolla matkustan Kreikkaan.", "96": "Muutin viime kuussa.", "97": "Tänään on torstai. Eilen oli keskiviikko.", "99": "Anders soitti minulle toissapäivänä.", "100": "Haluatko tulla mukaan?", "101": "Pidätkö opiskelusta?", "102": "Tulee satamaan.", "103": "Minulla on tapana lenkkeillä.", "104": "Meillä on mahdollisuus opiskella etänä.", "105": "Anna on hyvä oppimaan uutta.", "106": "skriva = kirjoittaa", "107": "bli = tulla joksikin", "108": "börja = alkaa, aloittaa", "109": "leva = elää", "110": "köpa = ostaa", "111": "göra = tehdä", "112": "ta = ottaa", "113": "veta = tietää", "114": "Hän on tehnyt läksynsä.", "115": "He syövät lounasta juuri nyt.", "116": "Istun ja kuuntelen musiikkia.", "117": "Matkustan Tukholmaan ensi viikolla.", "118": "Jag vill flytta = haluan muuttaa.", "198": "andra = toinen", "199": "tredje = kolmas", "200": "tjugoförsta = kahdeskymmenesensimmäinen", "201": "viidennen kuun neljäs päivä", "202": "toukokuun ensimmäinen päivä", "203": "Tänään on joulukuun 13. päivä.", "204": "Täytän vuosia heinäkuun 24. päivä.", "205": "Hän käy kahdeksatta luokkaa.", "206": "Tämä on ensimmäinen kerta.", "260": "Kello on kaksikymmentä vaille neljä.", "261": "Kello on varttia yli kolme.", "262": "Kello on puoli seitsemän.", "263": "Kello on kymmenen yli kahdeksan.", "264": "Kello on kymmentä vaille kymmenen.", "265": "Kello on viittä vaille puoli kaksitoista.", "266": "Kello on viisi yli puoli kolme.", "267": "Kello on kaksikymmentä yli yhdeksän.", "268": "puoli kahdeksan", "269": "varttia yli kahdeksan", "270": "varttia vaille kuusi", "271": "kymmentä vaille yksitoista", "272": "viisi yli kuusi", "273": "kaksitoista", "290": "män = miehet", "291": "fötter = jalat", "292": "händer = kädet", "293": "städer = kaupungit", "294": "söner = pojat (lapset)", "295": "döttrar = tyttäret", "296": "möss = hiiret", "297": "tänder = hampaat", "298": "nätter = yöt", "299": "ögon = silmät", "300": "öron = korvat", "366": "bo = asua", "367": "tro = uskoa", "368": "läsa = lukea", "369": "ringa = soittaa (puhelimella)", "370": "prata = puhua, jutella", "172": "ensimmäinen", "173": "toinen", "174": "kolmas", "175": "neljäs", "176": "viides", "177": "kuudes", "178": "seitsemäs", "179": "kahdeksas", "180": "yhdeksäs", "181": "kymmenes", "182": "yhdestoista", "183": "kahdestoista", "184": "kolmastoista", "185": "neljästoista", "186": "viidestoista", "187": "kuudestoista", "188": "seitsemästoista", "189": "kahdeksastoista", "190": "yhdeksästoista", "191": "kahdeskymmenes", "192": "kahdeskymmenesensimmäinen", "193": "kahdeskymmenestoinen", "194": "kahdeskymmenesneljäs", "195": "kolmaskymmenes", "196": "kolmaskymmenesensimmäinen", "197": "sadas"};for(const i in F)if(Q[i]&&!Q[i].fi)Q[i].fi=F[i]}
+/* ---------- sanasto: kaksoisklikkaus → suomennos ---------- */
+const G=new Map();
+{
+const put=(k,v)=>{k=k.toLowerCase();if(!G.has(k))G.set(k,v)};
+// sanat: "ruotsi=suomi" | erotettuna
+'alla=kaikki|alltid=aina|aldrig=ei koskaan|att=että; infinitiivin merkki|av=-sta, jostakin|bara=vain|de=he, ne|dem=heidät, heitä, niitä|den=se (en-sana)|det=se (ett-sana)|dess=sen|deras=heidän|dig=sinua, sinut|din=sinun (en-sana)|dina=sinun (monikko)|ditt=sinun (ett-sana)|du=sinä|där=siellä|dit=sinne|efter=jälkeen|eftersom=koska|eller=tai|en=yksi; epämääräinen artikkeli|er=teitä, teidät; teidän (en-sana)|era=teidän (monikko)|ert=teidän (ett-sana)|ett=yksi; epämääräinen artikkeli|flera=useita|från=-sta, -lta, jostakin|för=liian; varten (för … sedan = … sitten)|gärna=mielellään|han=hän (mies)|hans=hänen (miehen)|hela=koko|hem=kotiin|hemma=kotona|hemifrån=kotoa|hen=hän (sukupuolineutraali)|henne=häntä, hänet (nainen)|hennes=hänen (naisen)|hens=hänen (neutraali)|hit=tänne|hon=hän (nainen)|honom=häntä, hänet (mies)|hos=luona|hur=miten, kuinka|här=täällä|i=-ssa, -lla; kellonajassa: vaille|igen=taas|in=sisään|inne=sisällä|inte=ei|jag=minä|ju=-han/-hän (tunnetusti)|just=juuri|kanske=ehkä|med=kanssa, mukana|mig=minua, minut|min=minun (en-sana)|mina=minun (monikko)|mitt=minun (ett-sana)|mycket=paljon, hyvin|många=monta, monet|nu=nyt|när=kun; milloin|något=jotakin|någon=joku|några=muutama|och=ja|ofta=usein|om=jos; -ko/-kö; ajasta: päästä (om två år)|oss=meitä, meidät|på=päällä, -lla, -ssa|sedan=sitten|sig=itsensä, itseään|sin=oma (en-sana)|sina=omat (monikko)|sitt=oma (ett-sana)|som=joka; kuten; -na/-nä (jobbar som)|så=niin|till=-lle, -een; vielä yksi (ett möte till)|tyvärr=valitettavasti|ut=ulos|ute=ulkona|vad=mitä, mikä|var=missä; oli (vara)|vart=mihin|varför=miksi|varje=joka, jokainen|vars=jonka|vem=kuka|vi=me|vilken=mikä, kumpi (en-sana)|vilket=mikä (ett-sana)|vilka=mitkä|vår=meidän (en-sana); kevät|våra=meidän (monikko)|vårt=meidän (ett-sana)|även=myös (även om = vaikka)|över=yli|också=myös|ibland=joskus|sällan=harvoin|troligen=luultavasti|verkligen=todella|absolut=ehdottomasti|säkert=varmasti; varma (ett-muoto)|helt=täysin|ganska=melko|väldigt=erittäin, tosi|redan=jo|fortfarande=yhä, edelleen|senare=myöhemmin|senast=viimeksi|tidigt=aikaisin|tidigare=aiemmin|idag=tänään|igår=eilen|imorgon=huomenna|ikväll=tänä iltana|dag=päivä|förrgår=i förrgår = toissapäivänä|övermorgon=i övermorgon = ylihuomenna|morse=i morse = tänä aamuna|fjol=i fjol = viime vuonna|bitti=i morgon bitti = huomenaamulla|dags=hur dags = mihin aikaan|somras=i somras = viime kesänä|vintras=i vintras = viime talvena|höstas=i höstas = viime syksynä|våras=i våras = viime keväänä|måndags=i måndags = viime maanantaina|fredags=i fredags = viime perjantaina|nästa=ensi, seuraava|förra=viime, edellinen|klockan=kello|kvart=vartti|halv=puoli|ihåg=komma ihåg = muistaa|tack=kiitos|hej=hei|förlåt=anteeksi|välkomna=tervetuloa (monikko)|dit=sinne|någonstans=jossakin, mistään|sistone=på sistone = viime aikoina|varandra=toisiaan|själv=itse|ensam=yksin|centrum=keskusta|född=syntynyt (vara född = olla syntynyt)|givit=antaa (supiini, = gett)|anders=nimi (Anders)|anna=nimi (Anna)|annika=nimi (Annika)|bertil=nimi (Bertil)|gunde=nimi (Gunde)|gunvald=nimi (Gunvald)|kurt=nimi (Kurt)|lisa=nimi (Lisa)|kalle=nimi (Kalle)|olle=nimi (Olle)|pekka=nimi (Pekka)|erik=nimi (Erik)|helen=nimi (Helen)|annas=Annan (omistusmuoto)|olles=Ollen (omistusmuoto)'
+.split('|').forEach(p=>{const i=p.indexOf('=');put(p.slice(0,i),p.slice(i+1))});
+
+// luvut
+'noll=nolla|två=kaksi|tre=kolme|fyra=neljä|fem=viisi|sex=kuusi|sju=seitsemän|åtta=kahdeksan|nio=yhdeksän|tio=kymmenen|elva=yksitoista|tolv=kaksitoista|tretton=kolmetoista|fjorton=neljätoista|femton=viisitoista|sexton=kuusitoista|sjutton=seitsemäntoista|arton=kahdeksantoista|nitton=yhdeksäntoista|tjugo=kaksikymmentä|trettio=kolmekymmentä|fyrtio=neljäkymmentä|femtio=viisikymmentä|sextio=kuusikymmentä|sjuttio=seitsemänkymmentä|åttio=kahdeksankymmentä|nittio=yhdeksänkymmentä|hundra=sata|etthundra=sata|tusen=tuhat|ettusen=tuhat|miljon=miljoona|tjugoett=21|tjugoen=21|trettiofyra=34|fyrtiosju=47|femtioåtta=58|sextiosex=66|sjuttiotvå=72|åttiofem=85|nittionio=99|tvåhundrafemtio=250|trehundrasextiofem=365|tvåtusentjugosex=2026|första=ensimmäinen|förste=ensimmäinen|andra=toinen; muut|tredje=kolmas|fjärde=neljäs|femte=viides|sjätte=kuudes|sjunde=seitsemäs|åttonde=kahdeksas|nionde=yhdeksäs|tionde=kymmenes|elfte=yhdestoista|tolfte=kahdestoista|trettonde=kolmastoista|fjortonde=neljästoista|femtonde=viidestoista|sextonde=kuudestoista|sjuttonde=seitsemästoista|artonde=kahdeksastoista|nittonde=yhdeksästoista|tjugonde=kahdeskymmenes|tjugoförsta=21. (kahdeskymmenesensimmäinen)|tjugoandra=22.|tjugofjärde=24.|trettionde=kolmaskymmenes|trettioförsta=31.|hundrade=sadas'
+.split('|').forEach(p=>{const i=p.indexOf('=');put(p.slice(0,i),p.slice(i+1))});
+
+// substantiivit: perusmuoto=suomi:muut muodot
+const N=(s,f)=>s.split('|').forEach(p=>{const [w,fi,forms]=p.split('=');put(w,fi);(forms||'').split(' ').filter(Boolean).forEach(x=>put(x,fi+' ('+(x.endsWith('na')||x.endsWith('en')&&forms.split(' ').indexOf(x)>1?'monikon määräinen':forms.split(' ').indexOf(x)===0?'määräinen':'monikko')+')'))});
+N('måndag=maanantai|tisdag=tiistai|onsdag=keskiviikko|torsdag=torstai|fredag=perjantai|lördag=lauantai|söndag=sunnuntai|januari=tammikuu|februari=helmikuu|mars=maaliskuu|april=huhtikuu|maj=toukokuu|juni=kesäkuu|juli=heinäkuu|augusti=elokuu|september=syyskuu|oktober=lokakuu|november=marraskuu|december=joulukuu|sommar=kesä=sommaren|höst=syksy=hösten|vinter=talvi=vintern|morgon=aamu=morgonen|förmiddag=aamupäivä|eftermiddag=iltapäivä|kväll=ilta=kvällen|natt=yö=natten nätter|vecka=viikko=veckan veckor veckorna|månad=kuukausi=månaden månader|år=vuosi=året år åren|dygn=vuorokausi|timme=tunti=timmen timmar|minut=minuutti=minuten minuter|helg=viikonloppu=helgen|gång=kerta=gången gånger|tid=aika=tiden|dagen=päivä|dagar=päivät|alternativ=vaihtoehto=alternativet|arbete=työ=arbetet|arbetsuppgift=työtehtävä=arbetsuppgiften arbetsuppgifter|arbetsplats=työpaikka=arbetsplatsen arbetsplatser|arbetsdag=työpäivä=arbetsdagen arbetsdagar|barn=lapsi, lapset=barnet barn barnen|bibliotek=kirjasto=biblioteket|bil=auto=bilen bilar bilarna|blomma=kukka=blomman blommor|bok=kirja=boken böcker böckerna|bror=veli=brodern bröder|butik=myymälä, kauppa=butiken butiker|affär=kauppa=affären affärer affärerna|cykel=polkupyörä=cykeln cyklar|dotter=tytär=dottern döttrar|dörr=ovi=dörren dörrar|familj=perhe=familjen familjer|film=elokuva=filmen filmer|flicka=tyttö=flickan flickor flickorna|fråga=kysymys=frågan frågor|fru=vaimo=frun fruar|fot=jalka=foten fötter|företag=yritys=företaget företag företagen|förälder=vanhempi=föräldrar föräldrarna|gitarr=kitara=gitarren|gym=kuntosali|hand=käsi=handen händer|hund=koira=hunden hundar|hus=talo=huset hus husen|jobb=työ=jobbet|kaffe=kahvi=kaffet|kafé=kahvila|klass=luokka=klassen|kompis=kaveri=kompisen kompisar kompisarna|kurs=kurssi=kursen kurser kurserna|kusin=serkku|lektion=oppitunti=lektionen|lunch=lounas|lärare=opettaja=läraren lärare lärarna|läxa=läksy=läxan läxor|man=mies=mannen män|mamma=äiti=mamman mammor|mejl=sähköposti=mejlet|musik=musiikki=musiken|mus=hiiri=musen möss|möjlighet=mahdollisuus=möjligheten möjligheter|möte=kokous=mötet möten mötena|nyckel=avain=nyckeln nycklar nycklarna|pappa=isä=pappan|papper=paperi=pappret|pengar=raha, rahat=pengarna|plan=suunnitelma=planen planer planerna|praktikant=harjoittelija=praktikanten|present=lahja=presenten|programmerare=ohjelmoija|prov=koe=provet|resa=matka; matkustaa=resan resor|skola=koulu=skolan skolor|sol=aurinko=solen|son=poika (lapsi)=sonen söner|sommarjobb=kesätyö|språk=kieli=språket språk språken|stad=kaupunki=staden städer|studentbostad=opiskelija-asunto|studier=opinnot=studierna|studieår=opiskeluvuosi|tand=hammas=tanden tänder|tåg=juna=tåget|uppgift=tehtävä=uppgiften uppgifter uppgifterna|utbildning=koulutus=utbildningen utbildningar|utbildningsprogram=koulutusohjelma|vän=ystävä=vännen vänner|väska=laukku=väskan|yrke=ammatti=yrket yrken|ämne=(oppi)aine=ämnet ämnen ämnena|äpple=omena=äpplet|öga=silmä=ögat ögon|öra=korva=örat öron|engelska=englanti|svenska=ruotsi|finska=suomi|distans=etä (på distans = etänä)|frisör=kampaaja|sjuksköterska=sairaanhoitaja|dam=nainen=damer|herre=herra=herrar|kemikalie=kemikaali=kemikalier|vår=kevät; meidän (en-sana)|grekland=Kreikka|norge=Norja|danmark=Tanska|stockholm=Tukholma|sverige=Ruotsi|finland=Suomi|åbo=Turku|semester=loma|fest=juhla=festen|stad=kaupunki|lägenhet=asunto=lägenheten|jobbet=työ (määräinen)|kvinna=nainen=kvinnan|fransman=ranskalainen (mies)|moster=täti (äidin sisar)|centrum=keskusta');
+
+// adjektiivit: perusmuoto=suomi=t-muoto a-muoto
+const A=(s)=>s.split('|').forEach(p=>{const [w,fi,forms]=p.split('=');put(w,fi);const f=(forms||'').split(' ').filter(Boolean);if(f[0])put(f[0],fi+' (ett-muoto)');if(f[1])put(f[1],fi+' (a-muoto: monikko/määräinen)');if(f[2])put(f[2],fi+' (monikko)')});
+A('bra=hyvä|dålig=huono=dåligt dåliga|enkel=yksinkertainen=enkelt enkla|fin=hieno=fint fina|färdig=valmis=färdigt färdiga|gammal=vanha=gammalt gamla|god=hyvä (maku, tervehdykset)=gott goda|liten=pieni=litet lilla små|lång=pitkä=långt långa|ny=uusi=nytt nya|snabb=nopea=snabbt snabba|stor=iso, suuri=stort stora|svår=vaikea=svårt svåra|skön=mukava, rentouttava=skönt sköna|tung=raskas=tungt tunga|vacker=kaunis=vackert vackra|vit=valkoinen=vitt vita|öppen=avoin, auki=öppet öppna|varm=lämmin=varmt varma|kall=kylmä=kallt kalla|ung=nuori=ungt unga|yngre=nuorempi|tacksam=kiitollinen|intressant=kiinnostava=intressant intressanta|säker=varma=säkert säkra|allergisk=allerginen|flitig=ahkera=flitigt flitiga|trevlig=mukava=trevligt trevliga|rolig=hauska=roligt roliga|glad=iloinen=glatt glada|ledsen=surullinen; pahoillaan=ledset ledsna|trött=väsynyt=trött trötta|sjuk=sairas=sjukt sjuka|frisk=terve=friskt friska|lätt=helppo; kevyt=lätt lätta|äkta=aito|fel=väärä|gratis=ilmainen|kul=kiva|extra=ylimääräinen|prima=ensiluokkainen|viktig=tärkeä=viktigt viktiga|typisk=tyypillinen=typiskt typiska|röd=punainen=rött röda|mångsidig=monipuolinen|nervös=hermostunut=nervöst nervösa|osäker=epävarma|lycklig=onnellinen|musikalisk=musikaalinen|miljövänlig=ympäristöystävällinen=miljövänligt miljövänliga|modern=moderni=modernt moderna|trivsam=viihtyisä|molnig=pilvinen|fantastisk=upea=fantastiskt|egen=oma=eget egna|långsam=hidas=långsamt|tidig=aikainen=tidigt|dyr=kallis=dyrt dyra|billig=halpa=billigt|mysig=viihtyisä=mysigt|vanlig=tavallinen');
+
+// verbit: perus preesens imperfekti supiini = suomi
+const V=s=>s.split('|').forEach(p=>{const [forms,fi]=p.split('=');const f=forms.split(' ');const lab=['','preesens','imperfekti','supiini'];f.forEach((x,i)=>put(x,fi+(i?' ('+lab[i]+')':' (perusmuoto)')))});
+V('vara är var varit=olla|ha har hade haft=olla jollakin, omistaa|heta heter hette hetat=olla nimeltään|bo bor bodde bott=asua|gå går gick gått=mennä, kävellä|åka åker åkte åkt=matkustaa (kulkuneuvolla)|komma kommer kom kommit=tulla|se ser såg sett=nähdä|äta äter åt ätit=syödä|dricka dricker drack druckit=juoda|sova sover sov sovit=nukkua|säga säger sa sagt=sanoa|ge ger gav gett=antaa|ta tar tog tagit=ottaa|stå står stod stått=seistä|sitta sitter satt suttit=istua|ligga ligger låg legat=maata, sijaita|springa springer sprang sprungit=juosta|få får fick fått=saada; saada (lupa)|kunna kan kunde kunnat=voida, osata|vilja vill ville velat=haluta|skola ska skulle skolat=aikoa, tulla tekemään|måste måste=täytyy|bruka brukar brukade brukat=olla tapana|tänka tänker tänkte tänkt=ajatella; aikoa|finnas finns fanns funnits=olla olemassa, löytyä|förstå förstår förstod förstått=ymmärtää|flyga flyger flög flugit=lentää|skriva skriver skrev skrivit=kirjoittaa|bli blir blev blivit=tulla joksikin|börja börjar började börjat=alkaa, aloittaa|leva lever levde levt=elää|köpa köper köpte köpt=ostaa|göra gör gjorde gjort=tehdä|veta vet visste vetat=tietää|läsa läser läste läst=lukea|ringa ringer ringde ringt=soittaa (puhelimella)|prata pratar pratade pratat=puhua, jutella|tala talar talade talat=puhua|tro tror trodde trott=uskoa|spela spelar spelade spelat=soittaa, pelata|studera studerar studerade studerat=opiskella|jobba jobbar jobbade jobbat=tehdä töitä|flytta flyttar flyttade flyttat=muuttaa|träffa träffar träffade träffat=tavata|träffas=tavata toisiaan|träna tränar tränade tränat=treenata|gilla gillar gillade gillat=pitää jostakin, tykätä|älska älskar älskade älskat=rakastaa|lyssna lyssnar lyssnade lyssnat=kuunnella|regna regnar regnade regnat=sataa|vila vilar vilade vilat=levätä|jogga joggar joggade joggat=lenkkeillä|tvätta tvättar tvättade tvättat=pestä|gifta gifter gifte gift=gifta sig = mennä naimisiin|förlova förlovar förlovade förlovat=förlova sig = mennä kihloihin|oroa oroar oroade oroat=oroa sig = huolestua|lära lär lärde lärt=lära sig = oppia; lära = opettaa|reparera reparerar reparerade reparerat=korjata|berätta berättar berättade berättat=kertoa|undra undrar undrade undrat=miettiä, ihmetellä|känna känner kände känt=tuntea|hälsa hälsar hälsade hälsat=tervehtiä; hälsa från = sanoa terveisiä|öppna öppnar öppnade öppnat=avata|stänga stänger stängde stängt=sulkea|stanna stannar stannade stannat=jäädä; pysähtyä|fylla fyller fyllde fyllt=täyttää (fylla år = täyttää vuosia)|svara svarar svarade svarat=vastata|önska önskar önskade önskat=toivoa|söka söker sökte sökt=hakea|hitta hittar hittade hittat=löytää|glömma glömmer glömde glömt=unohtaa|besöka besöker besökte besökt=vierailla|tycka tycker tyckte tyckt=tykätä, olla mieltä (tycka om = pitää)|köra kör körde kört=ajaa|må mår mådde mått=voida (vointi)|sälja säljer sålde sålt=myydä|hoppas hoppas hoppades hoppats=toivoa|behöva behöver behövde behövt=tarvita|chilla chillar=chillailla|leka leker lekte lekt=leikkiä|klara klarar klarade klarat=klara sig = pärjätä|stämma stämmer stämde stämt=pitää paikkansa|expandera expanderar expanderade expanderat=laajentua|anställa anställer anställde anställt=palkata|vakna vaknar vaknade vaknat=herätä|sälja säljer=myydä|byta byter bytte bytt=vaihtaa|kosta kostar kostade kostat=maksaa (hinta)');
+}
+function gl(w){
+ w=w.toLowerCase().replace(/^[^a-zåäöé]+|[^a-zåäöé]+$/g,'');
+ if(!w)return null;
+ if(G.has(w))return {w,f:G.get(w)};
+ for(const s of ['arna','erna','orna','ena','na','en','et','an','ar','er','or','n','t','a','e','s'])
+  if(w.length>s.length+2&&w.endsWith(s)){const b=w.slice(0,-s.length);if(G.has(b))return {w,f:G.get(b)+' (perusmuoto: '+b+')'};if(G.has(b+'a'))return {w,f:G.get(b+'a')+' (perusmuoto: '+b+'a)'}}
+ return {w,f:null};
+}
+const tip=document.createElement('div');tip.id='tip';tip.hidden=true;tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+let lastDbl=0;
+function showTip(word,rect){
+ const r=gl(word);if(!r)return;
+ tip.innerHTML=`<b>${esc(r.w)}</b>${r.f?esc(r.f):'<span>ei sanastossa</span>'}`;
+ tip.hidden=false;
+ const tw=tip.offsetWidth,th=tip.offsetHeight;
+ let x=rect.left+rect.width/2-tw/2;x=Math.max(8,Math.min(x,innerWidth-tw-8));
+ let y=rect.top-th-10;tip.classList.toggle('below',y<8);if(y<8)y=rect.bottom+10;
+ tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function wordAt(x,y){
+ let n,o;
+ if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return null;n=r.startContainer;o=r.startOffset}
+ else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return null;n=p.offsetNode;o=p.offset}
+ if(!n||n.nodeType!==3)return null;
+ const s=n.data,re=/[A-Za-zÅÄÖåäöÉé]/;let a=o,b=o;
+ while(a>0&&re.test(s[a-1]))a--;while(b<s.length&&re.test(s[b]))b++;
+ if(a===b)return null;
+ const rg=document.createRange();rg.setStart(n,a);rg.setEnd(n,b);
+ return {w:s.slice(a,b),rect:rg.getBoundingClientRect()};
+}
+document.addEventListener('dblclick',e=>{
+ if(e.target.closest('input'))return;
+ lastDbl=Date.now();
+ const r=wordAt(e.clientX,e.clientY);
+ if(r){showTip(r.w,r.rect);try{getSelection().removeAllRanges()}catch(_){}}
+});
+// puhelin: pitkä painallus valitsee sanan
+let selT;
+document.addEventListener('selectionchange',()=>{
+ clearTimeout(selT);
+ selT=setTimeout(()=>{
+  const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return;
+  if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
+  const w=s.toString().trim();if(!w||/\s/.test(w)||w.length>30)return;
+  showTip(w,s.getRangeAt(0).getBoundingClientRect());
+ },350);
+});
+const hideTip=()=>{tip.hidden=true};
+document.addEventListener('pointerdown',e=>{if(e.detail<2&&!tip.contains(e.target))hideTip()});
+addEventListener('scroll',hideTip,true);addEventListener('resize',hideTip);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+const exp=x=>(x.fi?`<i class="fi">Suomeksi: ${esc(x.fi)}</i>`:'')+esc(x.e);
+const norm=s=>s.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const right=x=>x.o?x.o[x.c]:x.a[0];
+const isRight=(x,v)=>x.o?v===x.c:x.a.some(a=>norm(a)===norm(v));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+let st=load('sv-gramm-v1');            // vapaa harjoitus
+let pg=load('sv-gramm-path');          // {xp, days:{}, done:{}}
+let ck=load('sv-gramm-cards');         // {i:1 osattu, i:0 ei}
+pg.xp=pg.xp||0;pg.days=pg.days||{};pg.done=pg.done||{};
+
+// oppitunnit: jaa aiheen kysymykset 5–7 kysymyksen paloihin
+const LES=[];
+for(const k in T){
+ const ids=Q.map((_,i)=>i).filter(i=>Q[i].t===k);
+ const n=Math.ceil(ids.length/6),size=Math.ceil(ids.length/n);
+ for(let j=0;j<n;j++)LES.push({id:k+(j+1),t:k,n:j+1,q:ids.slice(j*size,(j+1)*size)});
+}
+
+function addXp(n){pg.xp+=n;const d=day();pg.days[d]=(pg.days[d]||0)+n;store('sv-gramm-path',pg);stats()}
+function streak(){
+ let n=0;const d=new Date();
+ if(!pg.days[day(d)])d.setDate(d.getDate()-1);
+ while(pg.days[day(d)]){n++;d.setDate(d.getDate()-1)}
+ return n;
+}
+function stats(){
+ $('xp').textContent=pg.xp;$('streak').textContent=streak();$('today').textContent=pg.days[day()]||0;
+ $('known').textContent=Object.values(ck).filter(v=>v===1).length+'/'+Q.length;
+}
+
+// vastausalue: monivalinta tai kirjoitus
+// kirjoitustehtävästä monivalinta: lähes oikeat muunnelmat + saman tyypin muita vastauksia
+const SW=[['orna',['arna','erna']],['arna',['orna','erna']],['erna',['arna','orna']],['ena',['erna','en']],['ade',['de','te']],['tionde',['tiende','tiode']],['tonde',['tionde','tonte']],['ton',['tio','ten']],['tio',['ton','tie']],['nde',['de','nte']],['or',['ar','er']],['ar',['or','er']],['er',['ar','or']],['de',['te','ade']],['te',['de','ade']],['tt',['t','dd']],['it',['at','et']],['at',['it','et']],['et',['en','t']],['en',['et','an']],['an',['en','et']],['a',['e','or']],['e',['a','en']],['t',['tt','d']],['d',['t','de']]];
+const VS=[['ö','o'],['ä','a'],['å','a'],['o','ö'],['a','ä'],['i','e'],['e','i']];
+function variants(w){
+ const out=new Set(),ws=w.split(' ');
+ ws.forEach((wd,k)=>{
+  const put=s=>{const n=ws.slice();n[k]=s;out.add(n.join(' '))};
+  for(const [suf,reps] of SW)if(wd.length>suf.length+1&&wd.endsWith(suf)){reps.forEach(r=>put(wd.slice(0,-suf.length)+r));break}
+  VS.forEach(([a,b])=>{if(wd.includes(a))put(wd.replace(a,b))});
+ });
+ return [...out];
+}
+const pre=q=>q.split(/[:→(]/)[0].trim();
+function mkMC(x){
+ const ok=x.a[0],bad=new Set(x.a.map(norm));
+ const fine=s=>s&&!bad.has(norm(s));
+ const v=shuf(variants(ok)).filter(fine);
+ const xi=Q.indexOf(x);
+ const same=shuf([...new Set(Q.map((y,j)=>[y,j]).filter(([y])=>y!==x&&y.a&&y.t===x.t&&pre(y.q)===pre(x.q)).sort((p,q)=>Math.abs(p[1]-xi)-Math.abs(q[1]-xi)).slice(0,6).map(([y])=>y.a[0]))]).filter(fine);
+ const d=[];
+ for(const s of [...v.slice(0,2),...same.slice(0,1),...v.slice(2),...same.slice(1)])if(d.length<3&&!d.some(z=>norm(z)===norm(s)))d.push(s);
+ if(d.length<3){const near=Q.map((y,j)=>[y,j]).filter(([y])=>y!==x&&y.a&&y.t===x.t).sort((p,q)=>Math.abs(p[1]-xi)-Math.abs(q[1]-xi)).slice(0,8).map(([y])=>y.a[0]).filter(fine);for(const s of shuf(near))if(d.length<3&&!d.some(z=>norm(z)===norm(s)))d.push(s)}
+ if(d.length<2)return x;
+ return Object.assign({},x,{q:x.q.replace(/^Kirjoita/,'Valitse').replace(/^Sano ruotsiksi/,'Valitse ruotsiksi'),o:[ok,...d],c:0,a:null});
+}
+/* ---------- vihjeet ---------- */
+const TIP={sub:'Katso luokan numeroa: 1 -or, 2 -ar, 3 -er, 4 -n, 5 ei päätettä. Määräinen: en-sana -n/-en, ett-sana -t/-et. Yhdyssanassa ratkaisee viimeinen osa.',
+art:'Ei artikkelia: ammatti är/som/bli-sanan jälkeen, ainesanat, kiinteät sanonnat (spela gitarr) ja omistussanan jälkeen. Toinen maininta on määräinen.',
+adj:'en-sana perusmuoto, ett-sana -t, monikko ja määräinen -a. Omistussanan jälkeen -a. är-verbin jälkeen adjektiivi taipuu tekijän mukaan. Verbiä kuvaava sana saa -t.',
+pro:'Onko omistaja lauseen tekijä? Silloin sin/sitt/sina. Objektimuodot: mig, dig, honom, henne, oss, er, dem. Refleksiivi 3. persoonassa aina sig.',
+ord:'Päälauseessa verbi on toisena. Jos lause alkaa muulla kuin tekijällä, tekijä tulee verbin perään. Sivulauseessa järjestys on suora, ja inte/ofta tulevat verbin eteen.',
+tid:'Mennyt: i morse, i somras, i måndags, för … sedan. Tuleva: i morgon, i sommar, på måndag, om. Tapa: på morgonen. halv = puoli SEURAAVAA tuntia.',
+verb:'Apuverbin (kan, vill, ska, måste, brukar) jälkeen ei att. har + supiini. Ryhmät: I -ade, IIa -de, IIb -te (k p s t x), III -dde. IV epäsäännöllinen.',
+num:'13–19 päättyvät -ton, kymmenet -tio (paitsi 20 = tjugo). Kymmenet ensin, kaikki yhteen kirjoitettuna.',
+jarj:'1–12 opetellaan ulkoa, 13–19 + -de, kymmenet + -nde. Yhdistelmissä vain viimeinen osa muuttuu.',
+kal:'Viikonpäivät päättyvät -dag. Kaikki kirjoitetaan pienellä. Kuukaudet muistuttavat englantia, mutta mars, maj ja augusti.'};
+const pat=(a,k)=>a.split('').map((c,i)=>c===' '?' ':i<k?c:'_').join(' ');
+function giveHint(h){
+ // h={el,x,box,lvl,onGone}
+ const x=h.x,lines=[];
+ if(h.lvl===0)lines.push(`<span>${esc(TIP[x.t]||'')}</span>`);
+ if(x.o){
+  const left=[...h.el.querySelectorAll('.opt')].filter(b=>+b.dataset.i!==x.c&&!b.classList.contains('gone'));
+  if(left.length>1){const b=left[Math.floor(Math.random()*left.length)];const was=b.classList.contains('sel');b.classList.add('gone');b.classList.remove('sel');b.disabled=true;if(was&&h.onGone)h.onGone();lines.push('<span>Poistin yhden väärän vaihtoehdon.</span>')}
+ }else{
+  const a=x.a[0],k=h.lvl===0?1:Math.ceil(a.replace(/ /g,'').length/2);
+  lines.push(`<span class="pat">${esc(pat(a,k))}</span>`);
+ }
+ h.lvl++;
+ h.box.hidden=false;h.box.innerHTML+=lines.join('');
+ const more=x.o?[...h.el.querySelectorAll('.opt')].filter(b=>+b.dataset.i!==x.c&&!b.classList.contains('gone')).length>1:h.lvl<2;
+ return more;
+}
+function answerUI(el,x,onPick,instant){
+ if(x.o){
+  const ord=shuf(x.o.map((_,i)=>i));
+  el.innerHTML='<div class="opts2">'+ord.map((i,n)=>`<button class="opt" type="button" data-i="${i}">${n+1}. ${esc(x.o[i])}</button>`).join('')+'</div>';
+  el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',e=>{
+   if(b.disabled||e.detail>1)return;
+   el.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');
+   if(instant){const t0=Date.now();setTimeout(()=>{if(lastDbl<t0)onPick(+b.dataset.i,true)},e.detail===1?320:0)}
+   else onPick(+b.dataset.i,false);
+  }));
+ }else{
+  el.innerHTML='<form class="typed"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Vastaus"></form><div class="keys">'+['å','ä','ö'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')+'</div>';
+  const inp=el.querySelector('input');
+  inp.addEventListener('input',()=>onPick(inp.value,false));
+  el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();onPick(inp.value,true)});
+  el.querySelectorAll('.keys button').forEach(b=>b.addEventListener('click',()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1);onPick(inp.value,false)}));
+  setTimeout(()=>inp.focus({preventScroll:true}),0);
+ }
+}
+function markUI(el,x,v){
+ if(x.o){el.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.i===x.c)b.classList.add('ok');else if(+b.dataset.i===v)b.classList.add('bad')})}
+ else{const i=el.querySelector('input');i.readOnly=true;i.classList.add(isRight(x,v)?'ok':'bad');el.querySelectorAll('.keys button').forEach(b=>b.disabled=true)}
+}
+
+/* ---------- näkymät ---------- */
+const VIEWS=['oppitunnit','kortit','harjoitus','tentti','saannot'];
+document.querySelector('.tjump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+function view(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'oppitunnit';
+ VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+ if(v==='kortit'&&cardCur==null)nextCard();
+ if(v==='harjoitus'&&pCur==null)pShow();
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)location.hash=b.dataset.v});
+window.addEventListener('hashchange',view);
+
+/* ---------- polku ---------- */
+function path(){
+ $('path').innerHTML=Object.entries(T).map(([k,v])=>{
+  const ls=LES.filter(l=>l.t===k);const dn=ls.filter(l=>pg.done[l.id]).length;
+  const nodes=ls.map((l,j)=>{
+   const done=pg.done[l.id],open=j===0||pg.done[ls[j-1].id];
+   return `<button class="node ${done?'done':open?'':'lock'}" type="button" data-l="${l.id}" ${open?'':'aria-disabled="true"'} aria-label="${esc(v)}, oppitunti ${l.n}${done?', suoritettu':open?'':', lukittu'}">${done?'✓':l.n}</button>`;
+  }).join('');
+  const rev=dn===ls.length?`<button class="node rev done" type="button" data-r="${k}">Kertaus</button>`:'';
+  return `<div class="unit"><div><h2>${esc(v)}</h2><p>${dn}/${ls.length} oppituntia</p></div><div class="nodes">${nodes}${rev}</div></div>`;
+ }).join('');
+}
+$('path').addEventListener('click',e=>{
+ const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;
+ if(b.dataset.r){const ids=shuf(Q.map((_,i)=>i).filter(i=>Q[i].t===b.dataset.r)).slice(0,8);startLesson({id:null,t:b.dataset.r,q:ids,name:'Kertaus'})}
+ else startLesson(LES.find(l=>l.id===b.dataset.l));
+});
+
+/* ---------- oppitunti ---------- */
+let L=null;
+function startLesson(l){
+ L={l,pmc:l.name?0.5:(l.n%2?0.7:0.35),queue:shuf(l.q),total:l.q.length,okFirst:0,miss:new Set(),hearts:5,pos:0,val:null,state:'ask'};
+ $('lesson').hidden=false;document.body.style.overflow='hidden';
+ lAsk();
+}
+function lAsk(){
+ L.state='ask';L.val=null;
+ const q0=Q[L.queue[L.pos]];
+ const x=L.x=q0.a&&Math.random()<L.pmc?mkMC(q0):q0;
+ $('lbar').style.width=Math.round(L.pos/L.queue.length*100)+'%';
+ $('lh').textContent=L.hearts;
+ $('lin').innerHTML=`<p class="topic">${esc(T[x.t])}${L.miss.has(L.queue[L.pos])?' · uusi yritys':''}</p><p class="q">${esc(x.q)}</p>${x!==q0&&!x.a?'<p class="hint">Valitse oikea muoto</p>':''}<div id="lans"></div><div class="hbox" id="lhb" hidden></div>`;
+ L.h={el:null,x,box:$('lhb'),lvl:0,onGone:()=>{L.val=null;$('lbtn').disabled=true}};
+ $('lhintb').hidden=false;$('lhintb').disabled=false;
+ answerUI($('lans'),x,(v,go)=>{L.val=v;$('lbtn').disabled=(v===null||v==='');if(go&&L.val!==''&&L.val!==null)lCheck()},false);
+ $('lfoot').className='lfoot';$('lmsg').innerHTML='';
+ $('lbtn').textContent='Tarkista';$('lbtn').disabled=true;
+ L.h.el=$('lans');
+}
+function lCheck(){
+ if(L.state!=='ask')return;
+ const i=L.queue[L.pos],x=L.x,ok=isRight(x,L.val);
+ L.state='fb';$('lhintb').hidden=true;
+ markUI($('lans'),x,L.val);
+ if(ok){if(!L.miss.has(i))L.okFirst++}
+ else{L.hearts--;if(!L.miss.has(i)){L.miss.add(i)}L.queue.push(i)}
+ $('lh').textContent=L.hearts;
+ $('lfoot').className='lfoot '+(ok?'ok':'bad');
+ $('lmsg').innerHTML=ok?`<strong>Hienoa!</strong><span>${exp(x)}</span>`:`<strong>Oikea vastaus: ${esc(right(x))}</strong><span>${exp(x)}</span>`;
+ $('lbtn').textContent='Jatka';$('lbtn').disabled=false;$('lbtn').focus({preventScroll:true});
+}
+function lNext(){
+ if(L.hearts<=0)return lEnd(false);
+ L.pos++;
+ if(L.pos>=L.queue.length)return lEnd(true);
+ lAsk();
+}
+function lEnd(win){
+ L.state='end';$('lhintb').hidden=true;
+ $('lbar').style.width=win?'100%':$('lbar').style.width;
+ const acc=Math.round(L.okFirst/L.total*100);
+ let gained=0;
+ if(win){gained=L.okFirst+10;addXp(gained);if(L.l.id)pg.done[L.l.id]=Math.max(pg.done[L.l.id]||0,acc);store('sv-gramm-path',pg)}
+ $('lin').innerHTML=win
+  ?`<div class="end"><h2>${acc===100?'Täydellinen oppitunti!':'Oppitunti suoritettu!'}</h2><p>${esc(T[L.l.t])}${L.l.name?' · '+L.l.name:' · oppitunti '+L.l.n}</p><div class="big"><div><b>+${gained}</b>XP</div><div><b>${acc} %</b>oikein ekalla</div><div><b>${streak()}</b>päivän putki</div></div></div>`
+  :`<div class="end"><h2>Sydämet loppuivat</h2><p>Ei hätää, virheistä oppii. Kokeile oppituntia uudelleen.</p></div>`;
+ $('lfoot').className='lfoot';$('lmsg').innerHTML='';
+ $('lbtn').textContent=win?'Takaisin polulle':'Yritä uudelleen';$('lbtn').disabled=false;$('lbtn').focus({preventScroll:true});
+ L.win=win;
+}
+function lClose(){$('lesson').hidden=true;document.body.style.overflow='';L=null;path();stats()}
+$('lbtn').addEventListener('click',()=>{
+ if(!L)return;
+ if(L.state==='ask')lCheck();
+ else if(L.state==='fb')lNext();
+ else if(L.win)lClose();
+ else startLesson(L.l);
+});
+$('lx').addEventListener('click',lClose);
+$('lhintb').addEventListener('click',()=>{if(!L||L.state!=='ask')return;if(!giveHint(L.h))$('lhintb').disabled=true});
+
+/* ---------- kortit ---------- */
+let cFilter='all',cStat='all',cardCur=null,cSeen=[];
+let cn=load('sv-gramm-cardn');   // {i:[oikein,väärin]}
+try{const s=JSON.parse(localStorage.getItem('sv-gramm-cardf'));if(s){cFilter=s.t||'all';cStat=s.s||'all'}}catch(e){}
+if(cFilter!=='all'&&!T[cFilter])cFilter='all';
+const CST=[['all','Kaikki'],['wrong','Väärin menneet'],['right','Oikein menneet'],['new','Vastaamattomat']];
+function inStat(i,s){return s==='all'||(s==='wrong'&&ck[i]===0)||(s==='right'&&ck[i]===1)||(s==='new'&&ck[i]===undefined)}
+function cchips(){
+ const top=Q.map((_,i)=>i).filter(i=>cFilter==='all'||Q[i].t===cFilter);
+ $('cstat').innerHTML=CST.map(([k,v])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${k===cStat}">${v} (${top.filter(i=>inStat(i,k)).length})</button>`).join('');
+ $('cchips').innerHTML=[['all','Kaikki aiheet'],...Object.entries(T)].map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===cFilter}">${v}</button>`).join('');
+ store('sv-gramm-cardf',{t:cFilter,s:cStat});
+ clist();
+}
+function cpool(){return Q.map((_,i)=>i).filter(i=>(cFilter==='all'||Q[i].t===cFilter)&&inStat(i,cStat))}
+function nextCard(){
+ let p=cpool();
+ if(!p.length){
+  const msg={wrong:'Ei väärin menneitä kortteja tässä valinnassa. Hienoa!',right:'Et ole vielä merkinnyt yhtään korttia osatuksi tässä valinnassa.',new:'Olet vastannut kaikkiin tämän valinnan kortteihin.',all:'Ei kortteja.'}[cStat];
+  $('cfront').textContent=msg;$('copts').textContent='';$('clab').textContent='';$('ccnt').textContent='';$('cbadge').textContent='';$('cbadge').className='badge';$('fc').classList.remove('flip');$('cbtns').hidden=true;$('chintb').hidden=true;$('chb').hidden=true;cardCur=-1;cinfo();return}
+ let fresh=p.filter(i=>!cSeen.includes(i));
+ if(!fresh.length){cSeen=[];fresh=p}
+ const pri=fresh.filter(i=>ck[i]===0),nw=fresh.filter(i=>ck[i]===undefined);
+ const from=cStat!=='all'?fresh:pri.length&&Math.random()<.6?pri:nw.length?nw:fresh;
+ cardCur=from[Math.floor(Math.random()*from.length)];
+ if(cardCur===cSeen[cSeen.length-1]&&from.length>1)cardCur=from[(from.indexOf(cardCur)+1)%from.length];
+ cSeen.push(cardCur);
+ const x=Q[cardCur];
+ $('fc').classList.remove('flip');$('cbtns').hidden=true;
+ $('chb').hidden=true;$('chb').innerHTML='';$('chintb').hidden=false;$('chintb').disabled=false;cH=0;
+ $('clab').textContent=T[x.t];
+ $('cfront').textContent=x.q;
+ $('copts').textContent=x.o?'Vaihtoehdot: '+x.o.join(' / '):'Kirjoita tai sano vastaus mielessäsi';
+ $('cans').textContent=right(x);$('cwhy').innerHTML=exp(x);
+ const n=cn[cardCur]||[0,0];
+ $('cbadge').className='badge '+(ck[cardCur]===1?'r':ck[cardCur]===0?'w':'');
+ $('cbadge').textContent=ck[cardCur]===undefined?'Uusi kortti':`Viimeksi ${ck[cardCur]?'oikein':'väärin'} · oikein ${n[0]}, väärin ${n[1]}`;
+ $('ccnt').textContent=(p.indexOf(cardCur)+1)+'/'+p.length;
+ cinfo();
+}
+function cinfo(){const v=Object.values(ck);$('cinfo').textContent=`Kaikista korteista: oikein ${v.filter(x=>x===1).length}, väärin ${v.filter(x=>x===0).length}, vastaamatta ${Q.length-v.length}`}
+function clist(){
+ const w=Q.map((_,i)=>i).filter(i=>ck[i]===0&&(cFilter==='all'||Q[i].t===cFilter));
+ $('clistn').textContent=w.length;
+ $('clist').innerHTML=w.length?w.map(i=>`<li><span>${esc(Q[i].q)}</span><b>${esc(right(Q[i]))}</b></li>`).join(''):'<li>Ei väärin menneitä kortteja.</li>';
+}
+let cH=0;
+function flip(){if(cardCur==null||cardCur<0)return;$('fc').classList.add('flip');$('cbtns').hidden=false;$('chintb').hidden=true;$('cyes').focus({preventScroll:true})}
+function rate(k){if(cardCur==null||cardCur<0||!$('fc').classList.contains('flip'))return;ck[cardCur]=k;const n=cn[cardCur]||[0,0];n[k?0:1]++;cn[cardCur]=n;store('sv-gramm-cards',ck);store('sv-gramm-cardn',cn);if(k)addXp(1);else stats();cchips();nextCard()}
+$('fc').addEventListener('click',flip);
+$('chintb').addEventListener('click',()=>{
+ if(cardCur==null||cardCur<0)return;const x=Q[cardCur],a=right(x),b=$('chb');b.hidden=false;
+ if(cH===0)b.innerHTML=`<span>${esc(TIP[x.t]||'')}</span><span class="pat">${esc(pat(a,1))}</span>`;
+ else{b.innerHTML=`<span>${esc(TIP[x.t]||'')}</span><span class="pat">${esc(pat(a,Math.ceil(a.replace(/ /g,'').length/2)))}</span>`;$('chintb').disabled=true}
+ cH++;
+});
+$('cyes').addEventListener('click',()=>rate(1));
+$('cno').addEventListener('click',()=>rate(0));
+$('cchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cFilter=b.dataset.k;cSeen=[];cchips();nextCard()});
+$('cstat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cStat=b.dataset.s;cSeen=[];cchips();nextCard()});
+$('creset').addEventListener('click',()=>{ck={};cn={};store('sv-gramm-cards',ck);store('sv-gramm-cardn',cn);stats();cchips();nextCard()});
+
+/* ---------- vapaa harjoitus ---------- */
+let pFilter='all',pCur=null,pDone=false,pLast=-1,pX=null,pMode='mix';
+try{pMode=localStorage.getItem('sv-gramm-pmode')||'mix'}catch(e){}
+function pmode(){$('pmode').innerHTML='<span class="hint" style="align-self:center">Vastaustapa:</span>'+[['mix','Sekoitettu'],['mc','Monivalinta'],['typ','Kirjoitus']].map(([k,v])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="${k===pMode}">${v}</button>`).join('')}
+function pchips(){
+ const items=[['all','Kaikki'],...Object.entries(T),['wrong','Kertaa virheet']];
+ $('pchips').innerHTML=items.map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===pFilter}">${v}</button>`).join('');
+}
+function ppool(){
+ const all=Q.map((_,i)=>i);
+ if(pFilter==='all')return all;
+ if(pFilter==='wrong')return all.filter(i=>st[i]&&st[i].w);
+ return all.filter(i=>Q[i].t===pFilter);
+}
+function pShow(){
+ let p=ppool();if(!p.length){pFilter='all';pchips();p=ppool()}
+ const w=p.map(i=>!st[i]?3:st[i].w?4:1);
+ let r=Math.random()*w.reduce((a,b)=>a+b,0),k=0;for(;k<p.length;k++){r-=w[k];if(r<=0)break}
+ let i=p[Math.min(k,p.length-1)];if(i===pLast&&p.length>1)i=p[(p.indexOf(i)+1)%p.length];
+ pCur=i;pLast=i;pDone=false;
+ const x=pX=Q[i].a&&(pMode==='mc'||(pMode==='mix'&&Math.random()<.5))?mkMC(Q[i]):Q[i];
+ $('ptopic').textContent=T[x.t];$('pq').textContent=x.q;
+ $('pfb').className='fb';$('pfb').innerHTML='';$('pnext').textContent='Ohita';
+ $('phint').textContent=x.o?'Numeronäppäimet valitsevat, Enter jatkaa.':'Kirjoita vastaus ja paina Enter.';
+ answerUI($('pans'),x,(v,go)=>{if(go)pGrade(v)},true);
+ $('phb').hidden=true;$('phb').innerHTML='';$('phintb').disabled=false;
+ pH={el:$('pans'),x,box:$('phb'),lvl:0};
+}
+let pH=null;
+function pGrade(v){
+ if(pDone)return;const x=pX;if(!x.o&&!norm(v))return;
+ pDone=true;$('phintb').disabled=true;const ok=isRight(x,v);
+ markUI($('pans'),x,v);
+ const s=st[pCur]||{n:0,k:0,w:false};s.n++;if(ok)s.k++;s.w=!ok;st[pCur]=s;store('sv-gramm-v1',st);
+ if(ok)addXp(1);
+ $('pfb').className='fb show '+(ok?'ok':'bad');
+ $('pfb').innerHTML=`<strong>${ok?'Oikein!':'Oikea vastaus: '+esc(right(x))}</strong>${exp(x)}`;
+ $('pnext').textContent='Seuraava';$('pnext').focus({preventScroll:true});bars();
+}
+function bars(){
+ const by={};for(const k in T)by[k]={k:0,tot:0};
+ Q.forEach((x,i)=>{by[x.t].tot++;if(st[i]&&!st[i].w)by[x.t].k++});
+ $('bars').innerHTML=Object.entries(T).map(([k,v])=>{const b=by[k];return `<div class="bar"><div><span>${v}</span><span>${b.k}/${b.tot}</span></div><div class="track"><div class="fill" style="width:${Math.round(b.k/b.tot*100)}%"></div></div></div>`}).join('');
+}
+$('pmode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pMode=b.dataset.m;try{localStorage.setItem('sv-gramm-pmode',pMode)}catch(_){};pmode();pShow()});
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pFilter=b.dataset.k;pchips();pShow()});
+$('pnext').addEventListener('click',pShow);
+$('phintb').addEventListener('click',()=>{if(pDone||!pH)return;if(!giveHint(pH))$('phintb').disabled=true});
+$('preset').addEventListener('click',()=>{st={};store('sv-gramm-v1',st);bars();pShow()});
+
+/* ---------- näppäimistö ---------- */
+document.addEventListener('keydown',e=>{
+ const inInput=e.target.tagName==='INPUT';
+ const n=+e.key;
+ if(L){
+  if(e.key==='Escape'){lClose();return}
+  if(e.key==='Enter'&&!inInput&&(e.target.tagName!=='BUTTON'||e.target.classList.contains('opt'))){e.preventDefault();$('lbtn').click();return}
+  if(!inInput&&n>=1&&n<=9&&L.state==='ask'){const b=$('lin').querySelectorAll('.opt')[n-1];if(b)b.click()}
+  return;
+ }
+ if(inInput)return;
+ if(!$('v-kortit').hidden){
+  if((e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();flip()}
+  else if(e.key==='1')rate(0);else if(e.key==='2')rate(1);
+  return;
+ }
+ if(!$('v-harjoitus').hidden){
+  if(e.key==='Enter'&&pDone&&e.target.tagName!=='BUTTON'){e.preventDefault();pShow();return}
+  if(n>=1&&n<=9&&!pDone){const b=$('pans').querySelectorAll('.opt')[n-1];if(b)b.click()}
+ }
+});
+
+
+/* ---------- TENTTI: alkuperäinen muoto ---------- */
+// Jokainen kohta: [alkuperäinen, muunnelma]. ty: sel (valikot), cloze (valikot tekstissä), mc (monivalinta), drag (sanat tekstiin), ord (järjestä sanat)
+const R=(rows)=>rows; // [kehote, oikea]
+const EX=[
+{t:'sub',v:[
+ {ty:'sel',q:'Yhdistä substantiiviin oikea taivutuspääte lukusanan 2 perään (= monikon lyhyt muoto). Sanan perässä suluissa annettu numero kertoo substantiivin taivutusluokan.',o:['-or','-ar','-er','-n','-'],rows:[['en yrkeshögskol/a (1) – två …..','-or'],['en tidning (2) – två ….','-ar'],['ett ämne (4) – två ….','-n']],e:'1. luokka: -or (a putoaa: yrkeshögskolor). 2. luokka: -ar (tidningar). 4. luokka: -n (ämnen).',fi:'två yrkeshögskolor, två tidningar, två ämnen = kaksi ammattikorkeakoulua, kaksi lehteä, kaksi ainetta'},
+ {ty:'sel',q:'Yhdistä substantiiviin oikea taivutuspääte lukusanan 2 perään (= monikon lyhyt muoto). Sanan perässä suluissa annettu numero kertoo substantiivin taivutusluokan.',o:['-or','-ar','-er','-n','-'],rows:[['en flick/a (1) – två …..','-or'],['en kurs (3) – två ….','-er'],['ett år (5) – två ….','-']],e:'1. luokka: -or (flickor). 3. luokka: -er (kurser). 5. luokka: ei päätettä (två år).',fi:'två flickor, två kurser, två år = kaksi tyttöä, kaksi kurssia, kaksi vuotta'}]},
+{t:'art',v:[
+ {ty:'drag',q:'Vedä sanat tekstiin. ett möte = kokous',up:1,text:'Vi har {{ett möte}} i morgon. {{Mötet}} börjar klockan 9.',bank:['möten'],e:'Ensimmäinen maininta → epämääräinen (ett möte). Toinen maininta → määräinen (mötet).',fi:'Meillä on kokous huomenna. Kokous alkaa kello 9.'},
+ {ty:'drag',q:'Vedä sanat tekstiin. ett prov = koe',up:1,text:'Vi har {{ett prov}} på fredag. {{Provet}} börjar klockan 10.',bank:['proven'],e:'Ensimmäinen maininta → ett prov. Toinen maininta → provet.',fi:'Meillä on koe perjantaina. Koe alkaa kello 10.'}]},
+{t:'art',v:[
+ {ty:'mc',q:'Valitse suomennosta vastaava virke.\nOnko sinulla liput?',o:['Har du biljetterna?','Har du en biljett?','Har du biljetter?','Har du biljetten?'],c:0,e:'"liput" (perusmuoto monikossa) tarkoittaa tiettyjä lippuja → määräinen monikko biljetterna. "Onko sinulla lippuja?" olisi biljetter.',fi:'Har du biljetterna? = Onko sinulla (ne) liput?'},
+ {ty:'mc',q:'Valitse suomennosta vastaava virke.\nOnko sinulla avaimet?',o:['Har du nycklarna?','Har du nycklar?','Har du en nyckel?','Har du nyckeln?'],c:0,e:'"avaimet" = tietyt avaimet → määräinen monikko nycklarna. "avaimia" olisi nycklar.',fi:'Har du nycklarna? = Onko sinulla (ne) avaimet?'}]},
+{t:'art',v:[
+ {ty:'drag',q:'Vedä sanat tekstiin.',up:1,text:'Jag ser tre {{affärer}}. {{Affärerna}} heter Lindex, H&M och Zara.',bank:['affären','en affär'],e:'tre → monikko (affärer). Toinen maininta monikossa → määräinen monikko (affärerna).',fi:'Näen kolme kauppaa. Kauppojen nimet ovat Lindex, H&M ja Zara.'},
+ {ty:'drag',q:'Vedä sanat tekstiin.',up:1,text:'Jag har två {{bröder}}. {{Bröderna}} heter Ola och Sven.',bank:['brodern','en bror'],e:'två → monikko (bröder, epäsäännöllinen). Toinen maininta → bröderna.',fi:'Minulla on kaksi veljeä. Veljet ovat nimeltään Ola ja Sven.'}]},
+{t:'art',v:[
+ {ty:'sel',q:'Yhdistä oikein',o:['en hund','hunden','hund'],rows:[['Kun puhut koirastasi ensimmäistä kertaa eli asia on kuulijalle uusi, käytät koirasta muotoa','en hund'],['Kun jatkat koirastasi puhumista eli asia on kuulijalle jo tuttu, käytät koirasta muotoa','hunden'],['Kun aloitat virkkeen sanomalla Minun koirani, käytät koirasta muotoa','hund']],e:'Uusi asia → en hund. Tuttu asia → hunden. Omistussanan jälkeen perusmuoto: min hund.'},
+ {ty:'sel',q:'Yhdistä oikein',o:['en katt','katten','katt'],rows:[['Kun kerrot kissastasi ensimmäistä kertaa, käytät kissasta muotoa','en katt'],['Kun kissa on jo mainittu, käytät muotoa','katten'],['Kun sanot Meidän kissamme (vår …), käytät muotoa','katt']],e:'Uusi → en katt. Tuttu → katten. Omistussanan jälkeen perusmuoto: vår katt.'}]},
+{t:'verb',v:[
+ {ty:'sel',q:'Täydennä oikealla verbimuodolla.',o:['studera','har studerat','studerade','att studera','studerar'],rows:[['Vi kan … på distans.','studera'],['Jag …. engelska i fem år.','har studerat'],['Jag ….. svenska nu.','studerar'],['I går …. jag tillsammans med Henrika.','studerade'],['Det är viktigt …','att studera']],e:'kan + perusmuoto. i fem år (kesto, jatkuu) → perfekti har studerat. nu → preesens. I går → imperfekti. Det är viktigt + att + perusmuoto.',fi:'Voimme opiskella etänä. Olen opiskellut englantia viisi vuotta. Opiskelen ruotsia nyt. Eilen opiskelin yhdessä Henrikan kanssa. On tärkeää opiskella.'},
+ {ty:'sel',q:'Täydennä oikealla verbimuodolla.',o:['läsa','har läst','läste','att läsa','läser'],rows:[['Vi kan … böcker hemma.','läsa'],['Jag …. den boken tre gånger.','har läst'],['Jag ….. en tidning nu.','läser'],['I går …. jag hela kvällen.','läste'],['Det är roligt …','att läsa']],e:'kan + perusmuoto. Kokemus tähän mennessä → perfekti. nu → preesens. I går → imperfekti. Det är roligt + att.',fi:'Voimme lukea kirjoja kotona. Olen lukenut sen kirjan kolme kertaa. Luen lehteä nyt. Eilen luin koko illan. On hauska lukea.'}]},
+{t:'verb',v:[
+ {ty:'mc',multi:1,q:'Mikä tai mitkä seuraavista ovat futuureja eli ilmaisevat tulevaa aikaa?\nValitse yksi tai useampi.',o:['Jag skulle vilja åka till Ystad.','Vi går på teater i morgon.','Jag lyssnar på ljudböcker.','Jag kommer att flytta till Ystad.','Jag ska ringa dig senare.'],c:[1,3,4],e:'Futuuri: ska, kommer att ja preesens + ajanilmaus (i morgon). skulle vilja = haluaisin (konditionaali), ei futuuri. lyssnar = tapa nyt.',fi:'Haluaisin matkustaa Ystadiin. Menemme teatteriin huomenna. Kuuntelen äänikirjoja. Tulen muuttamaan Ystadiin. Soitan sinulle myöhemmin.'},
+ {ty:'mc',multi:1,q:'Mikä tai mitkä seuraavista ovat futuureja eli ilmaisevat tulevaa aikaa?\nValitse yksi tai useampi.',o:['Jag tänker börja på gymmet.','Vi åker till Åbo på lördag.','Jag skulle vilja ha en kopp kaffe.','Det kommer att regna.','Jag läser varje kväll.'],c:[0,1,3],e:'tänker = aikoo, preesens + på lördag = tuleva, kommer att = futuuri. skulle vilja = haluaisin. läser varje kväll = tapa.',fi:'Aion aloittaa salilla. Matkustamme Turkuun lauantaina. Haluaisin kupin kahvia. Tulee satamaan. Luen joka ilta.'}]},
+{t:'verb',v:[
+ {ty:'sel',q:'Yhdistä suomen- ja ruotsinkielinen ilmaisu',o:['Minä haluan ….','Minä aion ….','Minun pitää ….','Minä voin ….'],rows:[['Jag vill …','Minä haluan ….'],['Jag ska ….','Minä aion ….'],['Jag måste …','Minun pitää ….'],['Jag kan …','Minä voin ….']],e:'vill = haluta, ska = aikoa, måste = täytyy/pitää, kan = voida/osata.'},
+ {ty:'sel',q:'Yhdistä suomen- ja ruotsinkielinen ilmaisu',o:['Minä saan ….','Minulla on tapana ….','Minä aion ….','Minä osaan ….'],rows:[['Jag får …','Minä saan ….'],['Jag brukar ….','Minulla on tapana ….'],['Jag tänker …','Minä aion ….'],['Jag kan …','Minä osaan ….']],e:'får = saada (lupa), brukar = olla tapana, tänker = aikoa, kan = osata/voida.'}]},
+{t:'verb',v:[
+ {ty:'sel',q:'Täydennä oikealla verbimuodolla.',o:['jobba','jobbar','jobbat','jobbade'],rows:[['I går kväll … jag på distans.','jobbade'],['Jag har … utomlands.','jobbat'],['Jag vill …. deltid.','jobba'],['I dag … jag till fyra.','jobbar']],e:'I går → imperfekti jobbade. har + supiini jobbat. vill + perusmuoto jobba. I dag → preesens jobbar. Huomaa käänteinen järjestys: I går kväll jobbade jag.',fi:'Eilen illalla tein töitä etänä. Olen tehnyt töitä ulkomailla. Haluan tehdä osa-aikatyötä. Tänään teen töitä neljään asti.'},
+ {ty:'sel',q:'Täydennä oikealla verbimuodolla.',o:['spela','spelar','spelat','spelade'],rows:[['I går … vi fotboll.','spelade'],['Har du … golf?','spelat'],['Jag vill … gitarr.','spela'],['Nu … hon piano.','spelar']],e:'I går → imperfekti. har + supiini. vill + perusmuoto. Nu → preesens.',fi:'Eilen pelasimme jalkapalloa. Oletko pelannut golfia? Haluan soittaa kitaraa. Nyt hän soittaa pianoa.'}]},
+{t:'adj',v:[
+ {ty:'mc',q:'Ramses är min _______',o:['nya hunden','ny hunden','en ny hund','nya hund'],c:3,e:'Omistussanan jälkeen adjektiivi on a-muodossa (nya) ja substantiivi perusmuodossa (hund).',fi:'Ramses on uusi koirani.'},
+ {ty:'mc',q:'Det här är mitt _______',o:['nya huset','nytt hus','ett nytt hus','nya hus'],c:3,e:'Omistussanan jälkeen a-muoto + perusmuoto: mitt nya hus.',fi:'Tämä on uusi taloni.'}]},
+{t:'adj',v:[
+ {ty:'mc',q:'Jatka Annan uudesta työstä oikealla vaihtoehdolla.\nAnna har ett nytt jobb. …',o:['Det nytt jobb är lättare.','Det nya jobb är lättare.','Ett nytt jobbet är lättare.','Det nya jobbet är lättare.'],c:3,e:'Kaksoismääräisyys: det + a-muoto + määräinen substantiivi.',fi:'Annalla on uusi työ. Uusi työ on helpompi.'},
+ {ty:'mc',q:'Jatka oikealla vaihtoehdolla.\nJag har köpt en ny bil. …',o:['Den ny bilen är röd.','Den nya bil är röd.','En ny bilen är röd.','Den nya bilen är röd.'],c:3,e:'den + a-muoto (nya) + määräinen (bilen).',fi:'Olen ostanut uuden auton. Uusi auto on punainen.'}]},
+{t:'adj',v:[
+ {ty:'sel',q:'Yhdistä oikein',o:['stort','stor','stora'],rows:[['Anna går i ett …. gymnasium.','stort'],['Jag går i en …. skola.','stor'],['Vi har …. grupper.','stora']],e:'ett → -t, en → perusmuoto, monikko → -a.',fi:'Anna käy isoa lukiota. Käyn isoa koulua. Meillä on isoja ryhmiä.'},
+ {ty:'sel',q:'Yhdistä oikein',o:['litet','liten','små','lilla'],rows:[['Vi bor i ett …. hus.','litet'],['Hon har en …. bil.','liten'],['De har tre …. barn.','små'],['Det …. huset är gult.','lilla']],e:'liten – litet – lilla – små. Määräinen yksikkö → lilla, monikko → små.',fi:'Asumme pienessä talossa. Hänellä on pieni auto. Heillä on kolme pientä lasta. Pieni talo on keltainen.'}]},
+{t:'adj',v:[
+ {ty:'sel',q:'Yhdistä oikein',o:['säkra','säker','säkert'],rows:[['Våra produkter är … att använda (=käyttää)','säkra'],['Jag är ….. på det.','säker'],['Cykla ….. på vintern!','säkert']],e:'Monikko (produkter) → säkra. Yksi henkilö (jag) → säker. Verbiä kuvaava (miten pyöräillään?) → adverbi säkert.',fi:'Tuotteemme ovat turvallisia käyttää. Olen siitä varma. Pyöräile turvallisesti talvella!'},
+ {ty:'sel',q:'Yhdistä oikein',o:['snabba','snabb','snabbt'],rows:[['Våra tåg är …','snabba'],['Hon är … .','snabb'],['Han kör alltid … .','snabbt']],e:'Monikko → -a, yksi henkilö → perusmuoto, verbiä kuvaava → -t.',fi:'Junamme ovat nopeita. Hän on nopea. Hän ajaa aina lujaa.'}]},
+{t:'jarj',v:[
+ {ty:'mc',q:'Olen syntynyt 4. toukokuuta.',o:['Jag har född den fjärde maj.','Jag är född den femte Maj.','Jag är född den fjärde i maj.','Jag är född den femte april.','Jag är född den fjärde maj.'],c:4,e:'vara född = olla syntynyt. Kuukauden nimen kanssa ei i-sanaa, ja kuukausi pienellä.',fi:'Jag är född den fjärde maj = Olen syntynyt 4. toukokuuta.'},
+ {ty:'mc',q:'Olen syntynyt 3. maaliskuuta.',o:['Jag är född den tredje i mars.','Jag har född den tredje mars.','Jag är född den tredje Mars.','Jag är född den andra mars.','Jag är född den tredje mars.'],c:4,e:'är född + den + järjestysluku + kuukausi pienellä, ilman i-sanaa.'}]},
+{t:'verb',v:[
+ {ty:'sel',q:'Yhdistä oikein.',o:['komma på bio med mig i kväll?','redan skrivit din shoppinglista?','tid att gå på kaffe med mig?','färdig inom tio minuter?'],rows:[['Är du','färdig inom tio minuter?'],['Har du','redan skrivit din shoppinglista?'],['Ska du','komma på bio med mig i kväll?'],['Har ni','tid att gå på kaffe med mig?']],e:'är + adjektiivi (färdig). ska + perusmuoto (komma). har + supiini (skrivit); din viittaa sanaan du. Jäljelle jää Har ni tid.',fi:'Oletko valmis kymmenessä minuutissa? Oletko jo kirjoittanut kauppalistasi? Tuletko kanssani elokuviin tänä iltana? Onko teillä aikaa lähteä kahville kanssani?'},
+ {ty:'sel',q:'Yhdistä oikein.',o:['hungrig?','gjort din läxa?','gå hem nu?','köpt era biljetter?'],rows:[['Är du','hungrig?'],['Har du','gjort din läxa?'],['Ska vi','gå hem nu?'],['Har ni','köpt era biljetter?']],e:'är + adjektiivi. har + supiini; din → du, era → ni. ska + perusmuoto.',fi:'Oletko nälkäinen? Oletko tehnyt läksysi? Lähdemmekö kotiin nyt? Oletteko ostaneet lippunne?'}]},
+{t:'tid',v:[
+ {ty:'sel',q:'Yhdistä oikein.',o:['igår','i förrgår','i övermorgon','i morse','i morgon','i kväll'],rows:[['eilen','igår'],['toissapäivänä','i förrgår'],['ylihuomenna','i övermorgon'],['tänä aamuna','i morse'],['huomenna','i morgon'],['tänä iltana','i kväll']],e:'i morse = tänä aamuna (mennyt), i morgon = huomenna. Älä sekoita!'},
+ {ty:'sel',q:'Yhdistä oikein.',o:['i somras','i sommar','på sommaren','i måndags','på måndag','på måndagarna'],rows:[['viime kesänä','i somras'],['tänä kesänä','i sommar'],['kesäisin','på sommaren'],['viime maanantaina','i måndags'],['ensi maanantaina','på måndag'],['maanantaisin','på måndagarna']],e:'Mennyt: i + -s (i somras, i måndags). Tuleva: i sommar, på måndag. Tapa: på + määräinen (på sommaren, på måndagarna).'}]},
+{t:'ord',v:[
+ {ty:'mc',q:'På morgonen ______________________ en kopp kaffe.',o:['dricker jag ofta','jag ofta dricker','jag dricker ofta'],c:0,e:'Lause alkaa sanoilla På morgonen → verbi toisena, tekijä perään (käänteinen). ofta tulee tekijän perään.',fi:'Aamulla juon usein kupin kahvia.'},
+ {ty:'mc',q:'På kvällen ______________________ på tv.',o:['tittar vi ofta','vi ofta tittar','vi tittar ofta'],c:0,e:'Ajanilmaus alussa → käänteinen järjestys: tittar vi.',fi:'Illalla katsomme usein televisiota.'}]},
+{t:'ord',v:[
+ {ty:'mc',q:'Min pappa ____________________',o:['i Sverige har bott.','har bott i Sverige.','har i Sverige bott.'],c:1,e:'Suora järjestys: tekijä + verbit yhdessä + paikka.',fi:'Isäni on asunut Ruotsissa.'},
+ {ty:'mc',q:'Min syster ____________________',o:['har studerat i Stockholm.','i Stockholm har studerat.','har i Stockholm studerat.'],c:0,e:'Tekijä + har + supiini + paikka.',fi:'Siskoni on opiskellut Tukholmassa.'}]},
+{t:'ord',v:[
+ {ty:'mc',q:'I Sverige _________________',o:['jobbar som bilmontör min pappa.','min pappa jobbar som bilmontör.','jobbar min pappa som bilmontör.'],c:2,e:'Paikka alussa → verbi toisena, tekijä heti perään: jobbar min pappa.',fi:'Ruotsissa isäni työskentelee automekaanikkona.'},
+ {ty:'mc',q:'I Stockholm _________________',o:['min syster bor med sin familj.','bor min syster med sin familj.','bor med sin familj min syster.'],c:1,e:'Paikka alussa → käänteinen: bor min syster.',fi:'Tukholmassa siskoni asuu perheensä kanssa.'}]},
+{t:'pro',v:[
+ {ty:'mc',q:'Kan jag få låna _________ pennor?',o:['ditt','dina','dig','du'],c:1,e:'pennor on monikko → dina (sinun).',fi:'Saanko lainata kyniäsi?'},
+ {ty:'mc',q:'Kan jag få låna _________ bil?',o:['ditt','dina','dig','din'],c:3,e:'en bil → din.',fi:'Saanko lainata autoasi?'}]},
+{t:'tid',v:[
+ {ty:'mc',multi:1,q:'Miten sanot ruotsiksi "Voit tulla 17.20."\nValitse yksi tai useampi.',o:['Du kan komma tjugo över fem.','Du kan komma klockan sjutton tjugo.','Du kan komma klockan sjutton och tjugo.','Du kan komma sjutton i tjugo.'],c:[0,1,2],e:'tjugo över fem (arkikieli) ja klockan sjutton tjugo (24 h). Tenttisi pisteytys (0,33 yhdestä oikeasta) osoittaa, että myös "sjutton och tjugo" hyväksyttiin. "sjutton i tjugo" on väärin.'},
+ {ty:'mc',multi:1,q:'Miten sanot ruotsiksi "Voit tulla 18.45."\nValitse yksi tai useampi.',o:['Du kan komma kvart i sju.','Du kan komma klockan arton fyrtiofem.','Du kan komma klockan arton och fyrtiofem.','Du kan komma kvart över sju.'],c:[0,1,2],e:'kvart i sju = varttia vaille seitsemän. 24 h: arton fyrtiofem. kvart över sju = 19.15.'}]},
+{t:'pro',v:[
+ {ty:'sel',q:'Täydennä oikealla kysymyssanalla. Käytä kutakin kysymyssanaa vain kerran.',o:['Var','När','Hur','Vem','Vad','Hurdant','Hurdan'],rows:[['… bor du?','Var'],['… kommer du tillbaka?','När'],['… mår du?','Hur'],['… är Anna?','Vem'],['… är klockan?','Vad'],['… hus bor ni i?','Hurdant']],e:'var = missä, när = milloin, hur = miten, vem = kuka, vad = mitä. hurdan taipuu: ett hus → hurdant.',fi:'Missä asut? Milloin tulet takaisin? Mitä kuuluu? Kuka on Anna? Paljonko kello on? Millaisessa talossa asutte?'},
+ {ty:'sel',q:'Täydennä oikealla kysymyssanalla. Käytä kutakin kysymyssanaa vain kerran.',o:['Vad','Vilken','Vart','Hur','Vems','Vem','Var'],rows:[['… heter du?','Vad'],['… bil är din?','Vilken'],['… ska du åka?','Vart'],['… många syskon har du?','Hur'],['… väska är det här?','Vems'],['… är din lärare?','Vem']],e:'vad = mitä, vilken = mikä/kumpi, vart = mihin (liike), hur många = kuinka monta, vems = kenen, vem = kuka.',fi:'Mikä sinun nimesi on? Mikä auto on sinun? Minne aiot matkustaa? Kuinka monta sisarusta sinulla on? Kenen laukku tämä on? Kuka on opettajasi?'}]},
+{t:'pro',v:[
+ {ty:'sel',q:'Yhdistä loogisesti',o:['sig','mina','sin','hans','oss','mig'],rows:[['De gifte … i somras.','sig'],['Var är … böcker?','mina'],['Anna bor i Sverige med … familj.','sin'],['Det här är Ingvar och … syster.','hans'],['Vi utbildar … till ingenjörer.','oss'],['Sven, du kan lita på …','mig']],e:'gifta sig, utbilda oss (vi). Omistus tekijälle → sin. Ingvar och hans syster (ei sin tekijässä). lita på mig = luota minuun.',fi:'He menivät naimisiin viime kesänä. Missä kirjani ovat? Anna asuu Ruotsissa perheensä kanssa. Tässä ovat Ingvar ja hänen siskonsa. Kouluttaudumme insinööreiksi. Sven, voit luottaa minuun.'},
+ {ty:'sel',q:'Yhdistä loogisesti',o:['sig','mina','sin','hennes','er','oss'],rows:[['Hon klär på … .','sig'],['Har du sett … nycklar?','mina'],['Erik reser med … fru.','sin'],['Det här är Lisa och … bror.','hennes'],['Ni måste skynda … !','er'],['Kan du hjälpa … ?','oss']],e:'klä på sig, skynda er (ni). Erik + oma vaimo → sin. Lisa och hennes bror. hjälpa oss = auttaa meitä.',fi:'Hän pukeutuu. Oletko nähnyt avaimiani? Erik matkustaa vaimonsa kanssa. Tässä ovat Lisa ja hänen veljensä. Teidän täytyy kiirehtiä! Voitko auttaa meitä?'}]},
+{t:'prep',v:[
+ {ty:'sel',q:'Lisää prepositio',o:['till','av','i','på','från','om'],rows:[['Jag ska resa ….. USA.','till'],['Olle är intresserad ….. teknik.','av'],['Vi bor …. Finland.','i'],['Vems bil står …. gatan?','på'],['Hälsningar ….. oss!','från'],['Jag ska börja min praktik …. två veckor.','om']],e:'resa till = matkustaa jonnekin. intresserad av. bo i + maa. på gatan = kadulla. hälsningar från = terveisiä jostakin. om två veckor = kahden viikon päästä.',fi:'Matkustan Yhdysvaltoihin. Olle on kiinnostunut tekniikasta. Asumme Suomessa. Kenen auto seisoo kadulla? Terveisiä meiltä! Aloitan harjoitteluni kahden viikon päästä.'},
+ {ty:'sel',q:'Lisää prepositio',o:['om','från','på','för','i','av'],rows:[['Vi ses …. en timme.','om'],['Hon kommer …. Norge.','från'],['Boken ligger …. bordet.','på'],['Jag är rädd …. hundar.','för'],['Han bor …. Helsingfors.','i'],['Hon är intresserad …. musik.','av']],e:'om en timme = tunnin päästä. komma från. på bordet = pöydällä. rädd för = peloissaan jostakin. bo i + kaupunki. intresserad av.',fi:'Nähdään tunnin päästä. Hän tulee Norjasta. Kirja on pöydällä. Pelkään koiria. Hän asuu Helsingissä. Hän on kiinnostunut musiikista.'}]},
+{t:'pro',v:[
+ {ty:'mc',q:'Valitse oikea jatko\nDet här är Kalle. Jag gillar …',o:['hon','henne','hans','honom.','hennes','han.'],c:3,e:'Kalle on mies ja objekti (tykkään hänestä) → honom.',fi:'Tämä on Kalle. Pidän hänestä.'},
+ {ty:'mc',q:'Valitse oikea jatko\nDet här är Lisa. Jag känner …',o:['hon.','henne.','hans.','honom.','hennes.','han.'],c:1,e:'Lisa on nainen ja objekti → henne.',fi:'Tämä on Lisa. Tunnen hänet.'}]},
+{t:'pro',v:[
+ {ty:'cloze',q:'Täydennä oikein.',text:'Jag bor i en liten [[stad|staden|städer]] , [[som|den|hennes|det]] heter Ekenäs.\nDet här är min [[kompis|kompisen|kompisar]] Linda och [[hennes|sin|sina|hans]] pojkvän Ingvar. Linda är min [[bästa|bäst|bästen]] kompis. Linda älskar [[sin|hennes|sina|hans]] pojkvän.',e:'en liten stad (en edellä → perusmuoto). som = joka (sivulause alkaa pilkun jälkeen). min kompis (omistussana → perusmuoto). Linda och hennes pojkvän (ei sin tekijässä). min bästa (a-muoto). Linda älskar sin pojkvän (oma).',fi:'Asun pienessä kaupungissa, jonka nimi on Tammisaari. Tämä on kaverini Linda ja hänen poikaystävänsä Ingvar. Linda on paras kaverini. Linda rakastaa poikaystäväänsä.'},
+ {ty:'cloze',q:'Täydennä oikein.',text:'Vi bor i ett gammalt [[hus|huset|husen]] , [[som|det|den|hans]] ligger i Åbo.\nDet här är min [[bror|brodern|bröder]] Erik och [[hans|sin|sina|hennes]] fru Anna. Erik är min [[bästa|bäst|bästen]] vän. Erik älskar [[sin|hans|sina|hennes]] fru.',e:'ett gammalt hus. som = joka (sivulause). min bror. Erik och hans fru (ei sin tekijässä). min bästa. Erik älskar sin fru (oma).',fi:'Asumme vanhassa talossa, joka sijaitsee Turussa. Tämä on veljeni Erik ja hänen vaimonsa Anna. Erik on paras ystäväni. Erik rakastaa vaimoaan.'}]},
+{t:'tid',v:[
+ {ty:'sel',q:'Täydennä oikein',o:['i två år.','om två år.','för två år sedan.'],rows:[['Jag har bott här','i två år.'],['Jag flyttade hit','för två år sedan.'],['Jag blir färdig med studierna','om två år.']],e:'har bott (kesto, jatkuu) → i två år. flyttade (mennyt hetki) → för … sedan. blir färdig (tuleva) → om.',fi:'Olen asunut täällä kaksi vuotta. Muutin tänne kaksi vuotta sitten. Valmistun kahden vuoden päästä.'},
+ {ty:'sel',q:'Täydennä oikein',o:['i en vecka.','om en vecka.','för en vecka sedan.'],rows:[['Jag har varit sjuk','i en vecka.'],['Jag började kursen','för en vecka sedan.'],['Kursen slutar','om en vecka.']],e:'Kesto → i. Mennyt hetki → för … sedan. Tuleva → om.',fi:'Olen ollut sairaana viikon. Aloitin kurssin viikko sitten. Kurssi päättyy viikon päästä.'}]},
+{t:'adj',v:[
+ {ty:'sel',q:'Yhdistä oikein',o:['moderna.','modern.','modernt'],rows:[['Era lokaler är …','moderna.'],['Vår skola är …','modern.'],['Det är … att vara retro.','modernt']],e:'är-verbin jälkeen tekijän mukaan: lokaler (monikko) → moderna, skola (en) → modern, det → modernt.',fi:'Teidän tilat ovat modernit. Koulumme on moderni. On muodikasta olla retro.'},
+ {ty:'sel',q:'Yhdistä oikein',o:['trevliga.','trevlig.','trevligt.'],rows:[['Våra lärare är …','trevliga.'],['Min chef är …','trevlig.'],['Det var … att träffas.','trevligt.']],e:'Monikko → -a, en-sana/henkilö → perusmuoto, det → -t.',fi:'Opettajamme ovat mukavia. Esimieheni on mukava. Oli mukava tavata.'}]},
+{t:'jarj',v:[
+ {ty:'mc',q:'från den tjugotredje i sjunde tjugohundraåtta till den fjärde i femte tjugohundraelva =',o:['24.7.2007–4.5.2011','23.7.2008–5.5.2011','23.7.2008–4.5.2012','23.8.2008–4.5.2011','23.7.2008–4.5.2011'],c:4,e:'tjugotredje = 23., i sjunde = 7. kuuta, tjugohundraåtta = 2008. fjärde i femte = 4.5., tjugohundraelva = 2011.'},
+ {ty:'mc',q:'från den elfte i andra nittonhundranittiofem till den trettionde i sjätte tjugohundratjugo =',o:['11.2.1995–13.6.2020','12.2.1995–30.6.2020','11.3.1995–30.6.2020','11.2.1985–30.6.2020','11.2.1995–30.6.2020'],c:4,e:'elfte = 11., i andra = 2. kuuta, nittonhundranittiofem = 1995. trettionde i sjätte = 30.6., tjugohundratjugo = 2020.'}]},
+{t:'pro',v:[
+ {ty:'sel',q:'Täydennä oikein.',o:['många','mycket'],rows:[['Hur ….. vänner har du?','många'],['Hur ….. pengar har du?','mycket']],e:'många + laskettava monikko (vänner). mycket + ainesana (pengar on ruotsissa ainesana, paljonko rahaa).',fi:'Kuinka monta ystävää sinulla on? Kuinka paljon rahaa sinulla on?'},
+ {ty:'sel',q:'Täydennä oikein.',o:['mycket','många'],rows:[['Hur ….. kaffe dricker du?','mycket'],['Hur ….. böcker har du läst?','många']],e:'mycket + ainesana (kaffe), många + laskettava monikko (böcker).',fi:'Kuinka paljon kahvia juot? Kuinka monta kirjaa olet lukenut?'}]},
+{t:'ord',v:[
+ {ty:'ord',q:'Muodosta verbillä alkava kysymys.\nUTOMLANDS - DU - JOBBAT - HAR ?',w:['HAR','DU','JOBBAT','UTOMLANDS'],end:'?',e:'Kysymys: apuverbi + tekijä + supiini + loput.',fi:'Oletko tehnyt töitä ulkomailla?'},
+ {ty:'ord',q:'Muodosta verbillä alkava kysymys.\nSVENSKA - HON - STUDERAT - HAR ?',w:['HAR','HON','STUDERAT','SVENSKA'],end:'?',e:'Kysymys: har + tekijä + supiini + loput.',fi:'Onko hän opiskellut ruotsia?'}]},
+{t:'ord',v:[
+ {ty:'ord',q:'Muodosta lause. Käytä päälauseen suoraa sanajärjestystä.',w:['VI','STUDERAR','INTE','ENGELSKA','I SKOLAN','I DAG'],alt:[['VI','STUDERAR','INTE','ENGELSKA','I DAG','I SKOLAN']],end:'.',e:'Suora: tekijä + verbi + inte + objekti + paikka + aika.',fi:'Emme opiskele englantia koulussa tänään.'},
+ {ty:'ord',q:'Muodosta lause. Käytä päälauseen suoraa sanajärjestystä.',w:['HAN','DRICKER','ALLTID','KAFFE','PÅ MORGONEN'],end:'.',e:'Suora: tekijä + verbi + alltid + objekti + aika.',fi:'Hän juo aina kahvia aamulla.'}]},
+{t:'verb',v:[
+ {ty:'sel',q:'Yhdistä oikein',o:['göra','gjorde','gjort','gör'],rows:[['Vad tycker du om att …?','göra'],['Vad … du igår?','gjorde'],['Har du …  dina läxor?','gjort'],['Anna, vad … du där?','gör']],e:'att + perusmuoto. igår → imperfekti gjorde. har + supiini gjort. Nyt → preesens gör.',fi:'Mitä tykkäät tehdä? Mitä teit eilen? Oletko tehnyt läksysi? Anna, mitä teet siellä?'},
+ {ty:'sel',q:'Yhdistä oikein',o:['skriva','skrev','skrivit','skriver'],rows:[['Vad ska du … ?','skriva'],['Vad … du igår?','skrev'],['Har du … uppsatsen?','skrivit'],['Vad … du nu?','skriver']],e:'ska + perusmuoto. igår → imperfekti. har + supiini. nu → preesens.',fi:'Mitä aiot kirjoittaa? Mitä kirjoitit eilen? Oletko kirjoittanut aineen? Mitä kirjoitat nyt?'}]},
+{t:'prep',v:[
+ {ty:'sel',q:'Lisää oikea prepositio',o:['i','på'],rows:[['Lappland ligger … norra Finland.','i'],['Vi bor … Finland.','i'],['Familjen Svensson bor … landet.','på'],['Mamma lagar mat … köket.','i'],['Ska vi gå … teater?','på'],['Anna bor … Helsingfors.','i'],['Kurt jobbar … IKEA.','på']],e:'i + maa, kaupunki, alue ja huone (i köket). på landet = maalla, gå på teater, jobba på + työpaikka.',fi:'Lappi sijaitsee Pohjois-Suomessa. Asumme Suomessa. Perhe Svensson asuu maalla. Äiti laittaa ruokaa keittiössä. Mennäänkö teatteriin? Anna asuu Helsingissä. Kurt on töissä IKEAssa.'},
+ {ty:'sel',q:'Lisää oikea prepositio',o:['på','i'],rows:[['Vi ses … bio.','på'],['Barnen leker … parken.','i'],['Hon jobbar … ett sjukhus.','på'],['Jag bor … Tammerfors.','i'],['Han är … jobbet.','på'],['Boken ligger … väskan.','i'],['Vi bor … landet.','på']],e:'på bio, på jobbet, på landet, jobba på. i + kaupunki, i parken, i väskan (sisällä).',fi:'Nähdään elokuvissa. Lapset leikkivät puistossa. Hän on töissä sairaalassa. Asun Tampereella. Hän on töissä. Kirja on laukussa. Asumme maalla.'}]},
+{t:'ord',v:[
+ {ty:'drag',q:'Täydennä virke',text:'På lördagarna {{spelar}} {{vi}} golf.',bank:[],e:'Ajanilmaus alussa → verbi toisena: spelar vi.',fi:'Lauantaisin pelaamme golfia.'},
+ {ty:'drag',q:'Täydennä virke',text:'I kväll {{ska}} {{jag}} läsa.',bank:[],e:'Ajanilmaus alussa → ska jag.',fi:'Tänä iltana luen.'}]},
+{t:'ord',v:[
+ {ty:'drag',q:'Täydennä',text:'Hör ni {{vad}} {{jag}} {{säger}}?',bank:[],e:'Epäsuora kysymys on sivulause → suora järjestys: vad jag säger.',fi:'Kuuletteko, mitä sanon?'},
+ {ty:'drag',q:'Täydennä',text:'Vet du {{var}} {{hon}} {{bor}}?',bank:[],e:'Sivulause → suora järjestys: var hon bor.',fi:'Tiedätkö, missä hän asuu?'}]},
+{t:'prep',v:[
+ {ty:'mc',q:'Valitse oikea prepositio.\nJag studerar …. tradenom/speldesigner/ingenjör.',o:['om','till','tills','över','på'],c:1,e:'studera till + ammatti = opiskella joksikin.',fi:'Opiskelen tradenomiksi / pelisuunnittelijaksi / insinööriksi.'},
+ {ty:'mc',q:'Valitse oikea prepositio.\nHon utbildar sig …. sjuksköterska.',o:['om','till','tills','över','på'],c:1,e:'utbilda sig till = kouluttautua joksikin.',fi:'Hän kouluttautuu sairaanhoitajaksi.'}]},
+{t:'adj',v:[
+ {ty:'drag',q:'Vedä sanat tekstiin.',text:'En av mina {{goda}} vänner fick {{en}} ny arbetsplats {{på}} ett {{stort}} företag {{i}} södra Sverige.',bank:['god','till','stor'],e:'mina goda (omistussana → -a). en ny arbetsplats. på ett företag. ett stort (ett → -t). i södra Sverige.',fi:'Eräs hyvistä ystävistäni sai uuden työpaikan suuresta yrityksestä Etelä-Ruotsista.'},
+ {ty:'drag',q:'Vedä sanat tekstiin.',text:'Min {{nya}} kollega bor i {{ett}} {{litet}} hus {{på}} landet.',bank:['ny','en','liten','i'],e:'min nya (omistussana → -a). ett litet hus. på landet.',fi:'Uusi työkaverini asuu pienessä talossa maalla.'}]},
+{t:'pro',v:[
+ {ty:'sel',q:'Yhdistä oikea pronominimuoto',o:['sig','mig','dig','oss','dem'],rows:[['Kalle och Stina lär … programmering.','sig'],['Jag lär … tyska.','mig'],['Du lär … svenska.','dig'],['Vi lär … grammatik.','oss']],e:'lära sig: refleksiivi. Kalle och Stina = de → sig (ei dem).',fi:'Kalle ja Stina opiskelevat ohjelmointia. Opiskelen saksaa. Opiskelet ruotsia. Opiskelemme kielioppia.'},
+ {ty:'sel',q:'Yhdistä oikea pronominimuoto',o:['er','sig','mig','oss','dem'],rows:[['Ni måste skynda … .','er'],['Lisa och Erik gifte … i fjol.','sig'],['Jag sätter … här.','mig'],['Vi klär på … .','oss']],e:'Refleksiivi: ni → er, de → sig, jag → mig, vi → oss.',fi:'Teidän täytyy kiirehtiä. Lisa ja Erik menivät naimisiin viime vuonna. Istun tähän. Pukeudumme.'}]},
+{t:'tid',v:[
+ {ty:'sel',q:'Yhdistä oikein',o:['kl. 7 på morgonen','tolv på natten','kl. 19.00','tolv på dagen','cirka 12.00 - 18.00','cirka 09.00 - 12.00'],rows:[['kl. 07.00 =','kl. 7 på morgonen'],['kl. 24.00 =','tolv på natten'],['kl. 7 på kvällen =','kl. 19.00'],['kl. 12.00 =','tolv på dagen'],['eftermiddag =','cirka 12.00 - 18.00'],['förmiddag =','cirka 09.00 - 12.00']],e:'morgon = aamu, kväll = ilta, natt = yö. förmiddag = aamupäivä (n. 9–12), eftermiddag = iltapäivä (n. 12–18).'},
+ {ty:'sel',q:'Yhdistä oikein',o:['tio på kvällen','tre på natten','tre på eftermiddagen','åtta på morgonen','cirka 18.00 - 23.00','cirka 23.00 - 06.00'],rows:[['kl. 22.00 =','tio på kvällen'],['kl. 03.00 =','tre på natten'],['kl. 15.00 =','tre på eftermiddagen'],['kl. 08.00 =','åtta på morgonen'],['kväll =','cirka 18.00 - 23.00'],['natt =','cirka 23.00 - 06.00']],e:'Vuorokaudenaika kertoo, kumpi 12 tunnin kellonaika on kyseessä.'}]}
+];
+
+
+/* ---------- TENTTI-näkymä ---------- */
+const TL=Object.assign({},T,{prep:'Prepositiot'});
+let EA=null; // nykyinen yritys
+let eHist=load('sv-gramm-exam');eHist.list=eHist.list||[];
+const fmt=n=>n.toFixed(2).replace('.',',');
+function eStart(only){
+ const mode=$('emode').value;
+ const idx=only||EX.map((_,i)=>i);
+ EA={items:idx.map(i=>{const g=EX[i];const vi=mode==='orig'?0:mode==='var'?1:Math.random()<.5?0:1;return {n:i+1,g:i,t:g.t,x:g.v[vi]}}),ans:{},done:false,t0:Date.now(),lim:+$('etime').value*60};
+ EA.items.forEach((it,k)=>prep(it,k));
+ eRender();
+ clearInterval(eTick);if(EA.lim)eTick=setInterval(eClock,1000);eClock();
+ $('estart').hidden=true;$('erun').hidden=false;$('eres').hidden=true;
+ scrollTo({top:$('v-tentti').offsetTop-10});
+}
+let eTick=null;
+function eClock(){
+ if(!EA||EA.done||!EA.lim){$('eclock').textContent='';return}
+ const left=EA.lim-Math.floor((Date.now()-EA.t0)/1000);
+ if(left<=0){$('eclock').textContent='Aika loppui';eSubmit();return}
+ $('eclock').textContent='Aikaa jäljellä '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+}
+// valmistele: sekoita vaihtoehdot kerran
+function prep(it,k){
+ const x=it.x;
+ if(x.ty==='sel')it.opts=shuf(x.o);
+ if(x.ty==='mc')it.ord=x.o.map((_,i)=>i); // alkuperäinen järjestys kuten tentissä
+ if(x.ty==='cloze'){it.parts=[];x.text.replace(/\[\[(.+?)\]\]/g,(_,s)=>{const o=s.split('|');it.parts.push({c:o[0],o:shuf(o)});return''})}
+ if(x.ty==='drag'){it.slots=[];x.text.replace(/\{\{(.+?)\}\}/g,(_,s)=>{it.slots.push(s);return''});it.bank=shuf([...it.slots,...(x.bank||[])].map((w,i)=>({w,id:i})))}
+ if(x.ty==='ord'){it.slots=x.w.slice();it.bank=shuf(x.w.map((w,i)=>({w,id:i})))}
+ EA.ans[k]=x.ty==='mc'?(x.multi?[]:null):x.ty==='drag'||x.ty==='ord'?it.slots.map(()=>null):x.ty==='sel'?x.rows.map(()=>''):it.parts.map(()=>'');
+}
+const lbl=['a','b','c','d','e','f','g'];
+const qtext=s=>esc(s).replace(/\n/g,'</p><p>');
+function body(it,k){
+ const x=it.x,a=EA.ans[k],dis=EA.done?'disabled':'';
+ if(x.ty==='sel')return `<p>${qtext(x.q)}</p><div class="erows">`+x.rows.map((r,j)=>`<label class="erow"><span>${esc(r[0])}</span><select data-k="${k}" data-j="${j}" ${dis} class="${EA.done?(a[j]===r[1]?'ok':'bad'):''}"><option value="">Valitse…</option>${it.opts.map(o=>`<option ${a[j]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${EA.done&&a[j]!==r[1]?`<em class="cor">${esc(r[1])}</em>`:''}</label>`).join('')+'</div>';
+ if(x.ty==='cloze'){let j=0;return `<p>${qtext(x.q)}</p><p class="ecloze">`+esc(x.text).replace(/\[\[(.+?)\]\]/g,()=>{const p=it.parts[j],jj=j++;return `<select data-k="${k}" data-j="${jj}" ${dis} class="${EA.done?(a[jj]===p.c?'ok':'bad'):''}"><option value="">Valitse…</option>${p.o.map(o=>`<option ${a[jj]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${EA.done&&a[jj]!==p.c?`<em class="cor">${esc(p.c)}</em>`:''}`}).replace(/\n/g,'<br>')+'</p>'}
+ if(x.ty==='mc'){
+  const right=new Set(x.multi?x.c:[x.c]);
+  return `<p>${qtext(x.q)}</p><p class="esub">${x.multi?'Valitse yksi tai useampi:':'Valitse yksi:'}</p><div class="emc">`+it.ord.map((i,n)=>{const on=x.multi?a.includes(i):a===i;const cls=EA.done?(right.has(i)?'ok':on?'bad':''):'';return `<label class="eopt ${cls}"><input type="${x.multi?'checkbox':'radio'}" name="e${k}" data-k="${k}" value="${i}" ${on?'checked':''} ${dis}><span>${lbl[n]}. ${esc(x.o[i])}</span></label>`}).join('')+'</div>';
+ }
+ if(x.ty==='drag'||x.ty==='ord'){
+  const up=x.up||x.ty==='ord';const cs=w=>up?w.toUpperCase():w;
+  const ok=EA.done?gradeSlots(it,a):null;
+  let j=0;
+  const slot=jj=>{const v=a[jj];const b=v!=null?it.bank.find(q=>q.id===v):null;const st=EA.done?(ok[jj]?'ok':'bad'):'';return `<button type="button" class="eslot ${st} ${v==null?'empty':''}" data-k="${k}" data-s="${jj}" ${dis}>${b?esc(cs(b.w)):'&nbsp;'}</button>${EA.done&&!ok[jj]?`<em class="cor">${esc(cs(it.slots[jj]))}</em>`:''}`};
+  let html=x.ty==='ord'?`<p>${qtext(x.q)}</p><p class="edrag">${it.slots.map((_,jj)=>slot(jj)).join(' ')} ${esc(x.end||'')}</p>`
+   :`<p>${qtext(x.q)}</p><p class="edrag">`+esc(x.text).replace(/\{\{(.+?)\}\}/g,()=>slot(j++))+'</p>';
+  const used=new Set(a.filter(v=>v!=null));
+  if(!EA.done)html+=`<div class="ebank">${it.bank.map(b=>`<button type="button" class="etile" data-k="${k}" data-b="${b.id}" ${used.has(b.id)?'hidden':''}>${esc(cs(b.w))}</button>`).join('')}</div><p class="esub">Napauta sanaa, niin se siirtyy ensimmäiseen tyhjään kohtaan. Voit myös valita ensin kohdan. Napauta täytettyä kohtaa poistaaksesi sanan.</p>`;
+  return html;
+ }
+}
+function gradeSlots(it,a){
+ const words=a.map(v=>v==null?null:norm(it.bank.find(q=>q.id===v).w));
+ const alts=[it.slots,...(it.x.alt||[])].map(s=>s.map(norm));
+ const full=alts.find(s=>s.every((w,i)=>w===words[i]));
+ return (full||alts[0]).map((w,i)=>w===words[i]);
+}
+function score(it,k){
+ const x=it.x,a=EA.ans[k];
+ if(x.ty==='sel'){const n=x.rows.filter((r,j)=>a[j]===r[1]).length;return n/x.rows.length}
+ if(x.ty==='cloze'){const n=it.parts.filter((p,j)=>a[j]===p.c).length;return n/it.parts.length}
+ if(x.ty==='drag'||x.ty==='ord'){const g=gradeSlots(it,a);return g.filter(Boolean).length/g.length}
+ if(x.ty==='mc'&&!x.multi){if(a==null)return 0;return a===x.c?1:-1/(x.o.length-1)}
+ if(x.ty==='mc'){const r=new Set(x.c);let s=0;a.forEach(i=>{s+=r.has(i)?1/x.c.length:-0.2});return Math.max(0,Math.min(1,s))}
+}
+function answered(it,k){const a=EA.ans[k];return Array.isArray(a)?a.some(v=>v!=null&&v!==''):a!=null}
+function eRender(){
+ $('equiz').innerHTML=EA.items.map((it,k)=>{
+  const sc=EA.done?score(it,k):null;
+  const st=EA.done?'Valmis':answered(it,k)?'Vastattu':'Ei vielä vastattu';
+  return `<div class="tq" id="tq${k}"><div class="tinfo"><b>KYSYMYS ${k+1}</b><span>${st}</span><span>${EA.done?'Pisteet '+fmt(sc):''}</span><span>kokonaispisteistä 1,00</span><span class="ttop">${esc(TL[it.t]||'')}</span></div><div class="tbody">${body(it,k)}${EA.done?`<div class="efb">${it.x.fi?`<i class="fi">Suomeksi: ${esc(it.x.fi)}</i>`:''}${esc(it.x.e)}</div>`:''}</div></div>`;
+ }).join('');
+ eNav();
+}
+function eNav(){
+ $('enav').innerHTML=EA.items.map((it,k)=>{let c='';if(EA.done){const s=score(it,k);c=s>=.999?'ok':s>0?'part':'bad'}else if(answered(it,k))c='ans';return `<a href="#tq${k}" class="${c}" data-n="${k}">${k+1}</a>`}).join('');
+}
+function eUpd(k){
+ // päivitä vain kysymyksen tila ja navigaatio (ei koko listaa)
+ const el=document.querySelector(`#tq${k} .tinfo span`);if(el)el.textContent=answered(EA.items[k],k)?'Vastattu':'Ei vielä vastattu';eNav();
+}
+function eReRender(k){const it=EA.items[k];document.querySelector(`#tq${k} .tbody`).innerHTML=body(it,k);eUpd(k)}
+$('equiz').addEventListener('change',e=>{
+ if(!EA||EA.done)return;const el=e.target,k=+el.dataset.k;
+ if(el.tagName==='SELECT'){EA.ans[k][+el.dataset.j]=el.value;eUpd(k)}
+ else if(el.type==='radio'){EA.ans[k]=+el.value;eUpd(k)}
+ else if(el.type==='checkbox'){const v=+el.value,a=EA.ans[k];if(el.checked){if(!a.includes(v))a.push(v)}else a.splice(a.indexOf(v),1);eUpd(k)}
+});
+let eSel=null;
+$('equiz').addEventListener('click',e=>{
+ if(!EA||EA.done)return;
+ const t=e.target.closest('.etile,.eslot');if(!t)return;
+ const k=+t.dataset.k,a=EA.ans[k];
+ if(t.classList.contains('eslot')){
+  const s=+t.dataset.s;
+  if(a[s]!=null){a[s]=null;eSel=null}else eSel={k,s};
+  eReRender(k);
+  if(eSel){const b=document.querySelector(`#tq${k} .eslot[data-s="${s}"]`);if(b)b.classList.add('act')}
+  return;
+ }
+ const id=+t.dataset.b;
+ let s=eSel&&eSel.k===k&&a[eSel.s]==null?eSel.s:a.indexOf(null);
+ if(s<0)return;
+ a[s]=id;eSel=null;eReRender(k);
+});
+$('enav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById('tq'+a.dataset.n).scrollIntoView({behavior:'smooth',block:'start'})});
+function eSubmit(){
+ if(!EA||EA.done)return;
+ EA.done=true;clearInterval(eTick);$('eclock').textContent='';
+ const sc=EA.items.map((it,k)=>score(it,k));
+ const tot=sc.reduce((a,b)=>a+b,0);
+ const by={};EA.items.forEach((it,k)=>{const b=by[it.t]=by[it.t]||{s:0,n:0};b.s+=sc[k];b.n++});
+ const mins=Math.round((Date.now()-EA.t0)/60000);
+ eHist.list.unshift({d:day(),s:Math.round(tot*100)/100,n:EA.items.length,m:mins});eHist.list=eHist.list.slice(0,20);store('sv-gramm-exam',eHist);
+ EA.wrong=EA.items.map((it,k)=>sc[k]<.999?it.g:null).filter(v=>v!=null);
+ addXp(Math.max(0,Math.round(tot)));
+ eRender();
+ $('eres').hidden=false;
+ $('esum').innerHTML=`<div class="ebig"><b>${fmt(tot)}</b> / ${EA.items.length},00 pistettä · ${Math.round(Math.max(0,tot)/EA.items.length*100)} %</div><p>Aikaa kului noin ${mins} min. Täysin oikein ${sc.filter(s=>s>=.999).length}, osittain ${sc.filter(s=>s>0&&s<.999).length}, ei pisteitä ${sc.filter(s=>s<=0).length}.</p>`+
+  `<div class="ebars">${Object.entries(by).sort((a,b)=>a[1].s/a[1].n-b[1].s/b[1].n).map(([k,b])=>{const p=Math.max(0,Math.round(b.s/b.n*100));return `<div class="bar"><div><span>${esc(TL[k]||k)}</span><span>${fmt(b.s)}/${b.n}</span></div><div class="track"><div class="fill" style="width:${p}%;background:${p>=80?'var(--ok)':p>=50?'var(--yel)':'var(--bad)'}"></div></div></div>`}).join('')}</div>`;
+ $('ewrong').hidden=!EA.wrong.length;$('ewrong').textContent=`Harjoittele väärin menneet (${EA.wrong.length})`;
+ $('esubmit').hidden=true;
+ eHistR();
+ $('eres').scrollIntoView({behavior:'smooth'});
+}
+function eHistR(){
+ $('ehist').innerHTML=eHist.list.length?'<h3>Aiemmat yritykset</h3><ul>'+eHist.list.slice(0,8).map(h=>`<li><span>${esc(h.d)}</span><b>${fmt(h.s)} / ${h.n}</b><span>${h.m} min</span></li>`).join('')+'</ul>':'';
+}
+$('ebegin').addEventListener('click',()=>eStart());
+$('esubmit').addEventListener('click',()=>{const un=EA.items.filter((it,k)=>!answered(it,k)).length;$('econf').hidden=false;$('econft').textContent=un?`Vastaamatta ${un} kysymystä. Lopetetaanko silti?`:'Lopetetaanko ja tarkistetaanko tentti?'});
+$('econfyes').addEventListener('click',()=>{$('econf').hidden=true;eSubmit()});
+$('econfno').addEventListener('click',()=>{$('econf').hidden=true});
+$('eagain').addEventListener('click',()=>{$('estart').hidden=false;$('erun').hidden=true;$('eres').hidden=true;$('esubmit').hidden=false;EA=null;scrollTo({top:$('v-tentti').offsetTop-10})});
+$('ewrong').addEventListener('click',()=>{const w=EA.wrong.slice();$('esubmit').hidden=false;eStart(w)});
+eHistR();
+
+cchips();pchips();pmode();path();bars();stats();view();
+}
+</script>
+</body>
+</html>
